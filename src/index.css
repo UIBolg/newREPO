@@ -38,6 +38,12 @@
   */
   --radius-card: 16px;
   --radius-pill: 999px;
+
+  /* Fixed dark-tile idiom (battery card, avatars, splash, modal scrims) —
+     intentionally stays dark-on-light-text in both themes, so it is not
+     part of the light/dark token swap below. */
+  --color-tile: #14171c;
+  --color-tile-fg: #ffffff;
 }
 
 html {
@@ -45,11 +51,45 @@ html {
   color-scheme: light;
 }
 
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-brand: #34e6a8;
+  --color-brand-mid: #70f0c4;
+  --color-brand-light: #1f4f44;
+  --color-brand-tint: #123a30;
+
+  --color-stone: #0b0f10;
+  --color-surface: #141a1a;
+  --color-panel: #1a2222;
+
+  --color-ink: #eef6f3;
+  --color-graphite: #9fb0ac;
+  --color-mist: #5e6b68;
+  --color-line: #232d2c;
+  --color-disabled-text: #6b7673;
+
+  --color-success: #3ddf9c;
+  --color-success-tint: #123626;
+  --color-danger: #ff6b60;
+  --color-danger-tint: #3a1613;
+  --color-warning: #ffc94d;
+  --color-warning-tint: #3a2c10;
+}
+
+/* Primary buttons/chips pair a bright brand fill with plain ink text; ink
+   inverts to near-white in dark mode, so pin this one combination to a
+   fixed dark color instead of letting it follow the text-ink token. */
+html[data-theme="dark"] .bg-brand.text-ink {
+  color: #06211b;
+}
+
 body {
   font-family: var(--font-body);
   color: var(--color-ink);
   background: var(--color-stone);
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .tabular {

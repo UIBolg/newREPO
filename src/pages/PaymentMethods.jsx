@@ -13,7 +13,7 @@ export default function PaymentMethods() {
           {methods.map((m) => (
             <div key={m.id} className="flex items-center justify-between rounded-card border border-line bg-surface p-4">
               <span className="flex items-center gap-3">
-                <span className="flex h-9 w-12 items-center justify-center rounded-lg bg-ink text-[10px] font-medium text-stone">
+                <span className="flex h-9 w-12 items-center justify-center rounded-lg bg-tile text-[10px] font-medium text-tile-fg">
                   {m.brand.slice(0, 4).toUpperCase()}
                 </span>
                 <span>

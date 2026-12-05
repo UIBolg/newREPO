@@ -18,7 +18,7 @@ export default function Profile() {
       <TopBar title="Account" />
       <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-4 pt-3 pb-24">
         <div className="flex items-center gap-3 rounded-card border border-line bg-surface p-4">
-          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-ink font-heading text-base font-normal text-stone">
+          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-tile font-heading text-base font-normal text-tile-fg">
             J
           </span>
           <div>

@@ -48,7 +48,7 @@ export default function Home() {
         </motion.p>
 
         <motion.section variants={item} className="mt-2 grid grid-cols-2 gap-3">
-          <div className="relative overflow-hidden rounded-card bg-ink p-4 text-stone">
+          <div className="relative overflow-hidden rounded-card bg-tile p-4 text-tile-fg">
             <div className="pointer-events-none absolute -right-6 -top-8 h-28 w-28 rounded-full bg-brand/20 blur-3xl" />
 
             <div className="relative flex items-center gap-2">
@@ -86,7 +86,7 @@ export default function Home() {
               <div className="absolute flex flex-col items-center">
                 <span className="font-mono text-3xl font-bold leading-none tabular">
                   {vehicle.batteryPct}
-                  <span className="text-base text-stone/50">%</span>
+                  <span className="text-base text-tile-fg/50">%</span>
                 </span>
               </div>
             </div>

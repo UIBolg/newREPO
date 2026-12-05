@@ -23,7 +23,7 @@ export default function Splash() {
     <motion.div
       animate={{ opacity: leaving ? 0 : 1 }}
       transition={{ duration: EXIT_DURATION_MS / 1000, ease: [0.4, 0, 0.2, 1] }}
-      className="flex min-h-dvh flex-col items-center justify-center bg-ink px-6 text-center"
+      className="flex min-h-dvh flex-col items-center justify-center bg-tile px-6 text-center"
     >
       <motion.div
         initial={{ opacity: 0, scale: 0.85 }}
@@ -36,7 +36,7 @@ export default function Splash() {
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-        className="mt-5 font-heading text-2xl font-medium text-stone"
+        className="mt-5 font-heading text-2xl font-medium text-tile-fg"
       >
         Circuit
       </motion.h1>
@@ -44,7 +44,7 @@ export default function Splash() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.4, delay: 0.4 }}
-        className="mt-1.5 text-sm text-stone/50"
+        className="mt-1.5 text-sm text-tile-fg/50"
       >
         Charge smarter
       </motion.p>

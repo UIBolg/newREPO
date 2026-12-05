@@ -38,7 +38,7 @@ export default function ChargerConnect() {
       </main>
 
       {connected && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/40 p-4 sm:items-center">
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-tile/40 p-4 sm:items-center">
           <div className="w-full max-w-sm rounded-card bg-surface p-6 text-center shadow-lg">
             <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-brand-tint text-brand-mid">
               <BoltIcon />
