@@ -1,67 +1,70 @@
-// Side-view car + charging pillar. When `connected` is true the cable reaches
-// the car's port and animated dots flow along it; otherwise the cable hangs
-// short of the car to read as "not yet plugged in".
+// Side-view car + charging pillar, shown on a fixed dark card (like the
+// battery gauge tile) so it reads the same whether the app is in light or
+// dark mode. When `connected` is true the cable reaches the car's port and
+// animated dots flow along it; otherwise the cable hangs short of the car
+// to read as "not yet plugged in".
 export default function CarChargingIllustration({ connected = false, charging = false }) {
-  const portX = 122
-  const portY = 100
+  const portX = 150
+  const portY = 132
 
   const cablePath = connected
-    ? `M66 95 C 90 78, 104 118, ${portX} ${portY}`
-    : 'M66 95 C 84 84, 92 104, 98 108'
+    ? `M78 96 C 54 128, 98 152, ${portX} ${portY}`
+    : 'M78 96 C 66 112, 78 126, 92 130'
 
   return (
-    <svg viewBox="0 0 320 160" className="mx-auto w-full max-w-[280px]" role="img" aria-label={connected ? 'Charger connected to car' : 'Charger not yet connected'}>
-      {/* ground shadow */}
-      <ellipse cx="205" cy="140" rx="100" ry="8" className="fill-line/60" />
+    <div className="rounded-card bg-tile px-6 py-10">
+      <svg viewBox="0 0 320 200" className="mx-auto w-full max-w-[280px]" role="img" aria-label={connected ? 'Charger connected to car' : 'Charger not yet connected'}>
+        {/* ground shadow */}
+        <ellipse cx="200" cy="168" rx="108" ry="8" fill="white" opacity="0.08" />
 
-      {/* charging pillar */}
-      <rect x="40" y="55" width="26" height="85" rx="6" className="fill-ink" />
-      <rect x="47" y="66" width="12" height="16" rx="2" className={connected ? 'fill-brand' : 'fill-mist'} />
-      {charging && (
-        <rect x="47" y="66" width="12" height="16" rx="2" className="fill-brand">
-          <animate attributeName="opacity" values="1;0.35;1" dur="1.4s" repeatCount="indefinite" />
-        </rect>
-      )}
+        {/* charging pillar */}
+        <rect x="50" y="70" width="28" height="90" rx="10" className="fill-tile-fg" />
+        <rect x="58" y="84" width="12" height="16" rx="3" className={connected ? 'fill-brand' : 'fill-tile-fg'} fillOpacity={connected ? 1 : 0.35} />
+        {charging && (
+          <rect x="58" y="84" width="12" height="16" rx="3" className="fill-brand">
+            <animate attributeName="opacity" values="1;0.35;1" dur="1.4s" repeatCount="indefinite" />
+          </rect>
+        )}
 
-      {/* cable */}
-      <path d={cablePath} fill="none" stroke="var(--color-brand-mid)" strokeWidth="4" strokeLinecap="round" />
-      {connected && charging && (
-        <>
-          <circle r="4" className="fill-brand">
-            <animateMotion dur="1.6s" repeatCount="indefinite" path={cablePath} begin="0s" />
-          </circle>
-          <circle r="4" className="fill-brand">
-            <animateMotion dur="1.6s" repeatCount="indefinite" path={cablePath} begin="0.55s" />
-          </circle>
-          <circle r="4" className="fill-brand">
-            <animateMotion dur="1.6s" repeatCount="indefinite" path={cablePath} begin="1.1s" />
-          </circle>
-        </>
-      )}
+        {/* cable */}
+        <path d={cablePath} fill="none" className="stroke-brand" strokeWidth="5" strokeLinecap="round" />
+        {connected && charging && (
+          <>
+            <circle r="4" className="fill-brand">
+              <animateMotion dur="1.6s" repeatCount="indefinite" path={cablePath} begin="0s" />
+            </circle>
+            <circle r="4" className="fill-brand">
+              <animateMotion dur="1.6s" repeatCount="indefinite" path={cablePath} begin="0.55s" />
+            </circle>
+            <circle r="4" className="fill-brand">
+              <animateMotion dur="1.6s" repeatCount="indefinite" path={cablePath} begin="1.1s" />
+            </circle>
+          </>
+        )}
 
-      {/* car body */}
-      <path
-        d="M108 118c-4 0-6-3-6-7 0-14 11-25 25-25h9c9-13 25-22 44-22 21 0 39 12 46 30h20c9 0 16 7 16 16v8c0 7-6 13-13 13Z"
-        className="fill-ink"
-      />
-      <path
-        d="M158 66c9-8 21-13 34-13 15 0 28 8 34 20h-58Z"
-        className="fill-stone"
-        opacity="0.22"
-      />
-      <circle cx="150" cy="128" r="13" className="fill-graphite" />
-      <circle cx="150" cy="128" r="5.5" className="fill-mist" />
-      <circle cx="255" cy="128" r="13" className="fill-graphite" />
-      <circle cx="255" cy="128" r="5.5" className="fill-mist" />
+        {/* car body — rounded hatchback-style EV silhouette */}
+        <path
+          d="M114 150c-9 0-16-7-16-15 0-17 14-31 31-31h16c8-17 28-30 51-30 27 0 50 15 58 36h20c11 0 20 9 20 20v4c0 9-7 16-16 16Z"
+          className="fill-tile-fg"
+        />
+        <path
+          d="M164 76c10-9 24-15 39-15 17 0 32 9 39 23h-66Z"
+          className="fill-tile-fg"
+          opacity="0.18"
+        />
+        <circle cx="158" cy="150" r="14" fill="white" opacity="0.22" />
+        <circle cx="158" cy="150" r="6" fill="white" opacity="0.4" />
+        <circle cx="262" cy="150" r="14" fill="white" opacity="0.22" />
+        <circle cx="262" cy="150" r="6" fill="white" opacity="0.4" />
 
-      {/* charging port */}
-      <circle cx={portX} cy={portY} r="6" className={connected ? 'fill-brand' : 'fill-mist'} />
+        {/* charging port */}
+        <circle cx={portX} cy={portY} r="7" className={connected ? 'fill-brand' : 'fill-tile-fg'} fillOpacity={connected ? 1 : 0.35} />
 
-      {charging && (
-        <path d="M292 40 l-9 16h7l-9 16 18-18h-8Z" className="fill-brand">
-          <animate attributeName="opacity" values="0.3;1;0.3" dur="1.4s" repeatCount="indefinite" />
+        {/* floating bolt accent, upper right */}
+        <path d="M284 38 l-11 19h8l-11 19 21-20h-9Z" className="fill-brand" opacity={charging ? undefined : 0.5}>
+          {charging && <animate attributeName="opacity" values="0.4;1;0.4" dur="1.4s" repeatCount="indefinite" />}
         </path>
-      )}
-    </svg>
+      </svg>
+    </div>
   )
 }

@@ -43,7 +43,7 @@ export default function Charging() {
             </span>
           )
         })}
- <span className="absolute bottom-2 right-3 rounded-pill bg-white/70 px-2 py-1 text-[10px] font-normal text-brand-mid/70 backdrop-blur-sm">
+ <span className="absolute bottom-2 right-3 rounded-pill border border-white/25 bg-brand-mid/55 px-2.5 py-1 text-[10px] font-medium text-white backdrop-blur-sm">
           Map preview
         </span>
       </div>
