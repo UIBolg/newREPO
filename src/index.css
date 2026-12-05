@@ -51,7 +51,7 @@ html {
   color-scheme: light;
 }
 
-html[data-theme="dark"] {
+html[data-app-theme="dark"] {
   color-scheme: dark;
 
   --color-brand: #34e6a8;
@@ -80,7 +80,7 @@ html[data-theme="dark"] {
 /* Primary buttons/chips pair a bright brand fill with plain ink text; ink
    inverts to near-white in dark mode, so pin this one combination to a
    fixed dark color instead of letting it follow the text-ink token. */
-html[data-theme="dark"] .bg-brand.text-ink {
+html[data-app-theme="dark"] .bg-brand.text-ink {
   color: #06211b;
 }
 
