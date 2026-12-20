@@ -44,7 +44,8 @@ The audience is men aged 25 to 35 who look for inspiration across six topics. Vi
 
 ## Still to do for the portfolio
 
-- [ ] Sketches and wireframes (photograph paper sketches; screenshot this prototype for the hi-fi stage)
+- [x] Sitemap and wireframes: [`wireframes.html`](wireframes.html), with annotated desktop and mobile frames for the homepage, category, article, menu and search screens
+- [ ] Sketches (photograph paper sketches of initial ideas)
 - [ ] Results: test with 5 people and record their feedback here
 - [ ] Video walkthrough (screen-record this prototype)
 
