@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Play Square design concept</title>
+<meta name="claude:search" content="A clickable design concept for the Play Square esports platform. A web app and a phone app run side by side on the same data, one in English and one in Arabic right-to-left. Visitors join tournaments, check in, ban maps, report scores, watch the bracket update and create a tournament, then see the design system and handoff tokens. Deep red and turquoise with pixel art based on Sadu weaving.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=Handjet:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap head">
+    <div>
+      <h1>Match night, in two languages</h1>
+      <p>A clickable concept for Play Square. Web and phone share one live state, so anything you do on one shows up on the other.</p>
+    </div>
+    <div class="ctl">
+      <div class="seg" id="devs" role="group" aria-label="Devices shown"></div>
+      <div class="seg" id="lngs" role="group" aria-label="Language"></div>
+    </div>
+  </div>
+  <div class="stage" id="stage">
+    <section class="dev web" aria-label="Web app prototype"><div class="bar"><i></i><i></i><i></i><span>Web</span></div><div class="app" data-d="web"></div></section>
+    <section class="dev phone" aria-label="Phone app prototype"><div class="app" data-d="phone"></div></section>
+  </div>
+  <p class="wrap note">Independent design concept, not an official Play Square product. Teams, players, prizes and results are sample data.</p>
+</header>
+
+<main>
+<section class="flow"><div class="wrap">
+  <h2>The hardest hour to design is match hour</h2>
+  <p class="lead">Finding an opponent, agreeing maps, sharing a lobby code and settling the score often spill into chat apps. Here they are one screen that always shows the next step. Pick a moment to open it in the prototype.</p>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="rtl"><div class="wrap">
+  <h2>Arabic is designed, not flipped</h2>
+  <p class="lead">Mirroring a layout is the easy half. These are the decisions that make it read naturally.</p>
+  <div class="pairs" id="pairs"></div>
+</div></section>
+
+<section class="sys"><div class="wrap">
+  <h2>One system, ready to hand to developers</h2>
+  <p class="lead">Every shape comes from the square. Sadu weaving is already a pixel grid, so patterns, crests and game art share one drawing rule and stay recognisably regional.</p>
+  <div class="sw" id="sw"></div>
+  <div class="two">
+    <div><h3>Type</h3>
+      <p class="spec">13 – 9</p><p class="spec" lang="ar" dir="rtl">ليلة المباراة</p>
+      <p>Handjet sets scores, timers and titles. It is drawn from square dots in both scripts.</p>
+      <p lang="ar" dir="rtl">خط الإسكندرية للنصوص والأزرار، بنفس الوزن في اللغتين.</p>
+      <p>Alexandria sets text and buttons, so Arabic and Latin carry equal weight.</p>
+    </div>
+    <div><h3>Button states</h3><div class="btns">
+      <button class="b" type="button">Check in</button><button class="b fake" type="button">Check in</button><button class="b" type="button" disabled>Check in</button><button class="b g" type="button">View rules</button></div>
+      <p class="cap">Default, focused, disabled, secondary</p>
+      <h3>Generated team crests</h3><div class="crs" id="crs"></div>
+      <p class="cap">New teams get a woven crest from their name, so nobody starts with a grey placeholder.</p>
+    </div>
+  </div>
+  <div class="tok"><div class="tokh"><h3>Design tokens</h3><button class="b g" type="button" id="cp">Copy tokens</button></div><pre id="tk" tabindex="0"></pre></div>
+</div></section>
+
+<section class="next"><div class="wrap">
+  <h2>How this becomes your product</h2>
+  <p class="lead">This concept was made without your Figma file or usage data. The real work starts from both.</p>
+  <ol class="plan">
+    <li><h3>Audit</h3><p>Review the current screens on web and mobile, in English and Arabic. You get findings ranked by severity, each with a proposed fix.</p></li>
+    <li><h3>Journeys</h3><p>Rework discovery, joining, match night and organiser setup as clickable flows. We agree on them before any visual polish.</p></li>
+    <li><h3>Interface</h3><p>Apply one visual system across web and mobile, with every screen in both reading directions, including empty and error states.</p></li>
+    <li><h3>Handoff</h3><p>A Figma file with components, variants, variables, auto layout and notes developers can build from.</p></li>
+  </ol>
+  <a class="b" href="#top">Back to the prototype</a>
+</div></section>
+</main>
+<script src="art.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
