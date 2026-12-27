@@ -8,8 +8,9 @@ Sources with links are in each phase file. Status: **Done**, **Proposed** (waiti
 | Phase | Status |
 |---|---|
 | 1. Analyze the idea | Approved 2026-12-27 |
-| 2. Research with real users | Secondary research only, no interviews. Finished, waiting for OK |
-| 3-7 | Not started |
+| 2. Research with real users | Secondary research only, no interviews. Approved 2026-12-27 |
+| 3. Define | Finished, waiting for OK |
+| 4-7 | Not started |
 
 ## Decisions
 
@@ -26,7 +27,10 @@ Sources with links are in each phase file. Status: **Done**, **Proposed** (waiti
 | D9 | 2026-12-27 | "Today" screen treats booked and walk-in patients equally | Booking share in small clinics is unknown | Proposed |
 | D10 | 2026-12-27 | Short daily call list, one clear action per patient, all outcomes in one place | English pilot: staff unsure whom to call, some could not rebook (S24) | Proposed |
 | D11 | 2026-12-27 | Risk hint uses visit history only; show who was not contacted | Some staff appeared to skip certain patients (S24) | Proposed |
-| D12 | 2026-12-27 | Written confirmation right after booking | Staff miscommunication was a reason in Jordan (S25) | Proposed |
+| D12 | 2026-12-27 | Written confirmation right after booking | Miscommunication between parents and staff was a reason in Jordan (S25) | Proposed |
+| D13 | 2026-12-27 | Top pain point is changing the visit, not forgetting it | Illness, family duties and bad times are common reasons (S2, S25) | Proposed |
+| D14 | 2026-12-27 | Evidence profiles instead of invented personas | No interviews | Proposed |
+| D15 | 2026-12-27 | No numeric target for no-shows | We have no starting number | Proposed |
 
 ## Changes
 
@@ -34,6 +38,7 @@ Sources with links are in each phase file. Status: **Done**, **Proposed** (waiti
 |---|---|---|---|
 | 2026-12-27 | Plan: interviews with clinics | Public sources only | Designer's choice |
 | 2026-12-27 | Focus: "manage the clinic" | Focus: "keep today's schedule full" | Phase 1 showed that cheap Arabic tools with reminders already exist in Jordan |
+| 2026-12-27 | "Miscommunication by staff" (Phase 2) | "Miscommunication between parents and staff", and illness counted as 20.7% | Correction after reading the full table in S25 |
 
 D4-D7 were in the Phase 1 report but were not confirmed one by one. They stay "Proposed". Phase 2 had no interviews, so they were checked only against published studies.
 

@@ -52,7 +52,7 @@ The most useful find is an English hospital study that watched real admin staff 
 **For the design:** give the reason in terms of visits ("missed 2 of the last 4"), never personal traits. Show which patients were **not** contacted. Do not use nationality, gender or address in the risk hint. This fits the Saudi data, where age, gender and nationality helped very little [S3].
 
 ### Insight 5: In Jordan too, forgetting is only one reason.
-**FACT:** parents in a Jordanian hospital study named family commitments (15.2%), forgetting (11.2%), **miscommunication by staff (10.3%)** and illness (8.6%) (2023-24) [S25].
+**FACT:** parents in a Jordanian hospital study named illness of the child or parent (20.7%), family commitments (15.5%), forgetting (11.2%) and **miscommunication between parents and staff (10.3%)** (2023-24) [S25]. *Corrected in Phase 3 after reading the full table.*
 
 **For the design:** confirm the date, time and doctor in writing right after booking. Make changing the time easy. This supports decision D5.
 
