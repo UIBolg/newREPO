@@ -18,7 +18,7 @@ export default function ChargingHistory() {
                     <span className="block font-medium text-ink">{r.station}</span>
                     <span className="block text-sm text-graphite">{r.date} · {r.kwh} kWh · {r.mins} min</span>
                   </span>
-                  <span className="font-mono font-medium text-brand-mid">${r.cost.toFixed(2)}</span>
+                  <span className="font-mono font-medium text-brand-mid">JD {r.cost.toFixed(3)}</span>
                 </Link>
               </li>
             ))}

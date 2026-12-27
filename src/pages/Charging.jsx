@@ -69,7 +69,7 @@ export default function Charging() {
                       <p className="font-medium text-ink">{s.name}</p>
                       <p className="mt-1 text-sm text-graphite">{s.address}</p>
                     </div>
-                    <span className="whitespace-nowrap font-mono text-sm text-graphite">{s.distanceMi} mi</span>
+                    <span className="whitespace-nowrap font-mono text-sm text-graphite">{s.distanceKm} km</span>
                   </div>
                   <div className="border-t border-line pt-3">
                     <div className="flex items-center justify-between gap-2">

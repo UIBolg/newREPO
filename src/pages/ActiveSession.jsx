@@ -5,7 +5,7 @@ import CarChargingIllustration from '../components/CarChargingIllustration'
 import { stations, activeSession, vehicle } from '../data/mock'
 
 const PCT_PER_SEC = 1.5 // matches the simulated fill rate below, so the countdown hits 0 exactly when the ring finishes
-const MI_PER_PCT = vehicle.rangeMi / vehicle.batteryPct
+const KM_PER_PCT = vehicle.rangeKm / vehicle.batteryPct
 
 export default function ActiveSession() {
   const { id } = useParams()
@@ -27,7 +27,7 @@ export default function ActiveSession() {
   }, [unplugged])
 
   const kwh = (elapsedSec * 0.045).toFixed(1)
-  const cost = (kwh * station.priceKwh).toFixed(2)
+  const cost = (kwh * station.priceKwh).toFixed(3)
   const mins = Math.floor(elapsedSec / 60)
   const secs = String(elapsedSec % 60).padStart(2, '0')
   const done = pct >= activeSession.targetBatteryPct
@@ -39,7 +39,7 @@ export default function ActiveSession() {
     }
   }, [done])
 
-  const rangeAddedMi = Math.round((pct - activeSession.startBatteryPct) * MI_PER_PCT)
+  const rangeAddedKm = Math.round((pct - activeSession.startBatteryPct) * KM_PER_PCT)
   const remainingSec = Math.max(0, Math.ceil((activeSession.targetBatteryPct - pct) / PCT_PER_SEC))
   const remainingMin = Math.ceil(remainingSec / 60)
 
@@ -69,7 +69,7 @@ export default function ActiveSession() {
             <p className="mt-1 text-xs text-graphite">{done ? 'charging complete' : 'time remaining'}</p>
           </div>
           <div className="rounded-card border border-brand-light bg-brand-tint/30 py-4">
-            <p className="font-mono tabular text-2xl font-bold text-brand-mid">+{rangeAddedMi} mi</p>
+            <p className="font-mono tabular text-2xl font-bold text-brand-mid">+{rangeAddedKm} km</p>
             <p className="mt-1 text-xs text-graphite">range added</p>
           </div>
         </div>
@@ -84,7 +84,7 @@ export default function ActiveSession() {
             <p className="mt-1 text-[10px] text-mist">kWh</p>
           </div>
           <div className="rounded-card border border-line bg-surface py-3">
-            <p className="font-mono tabular text-lg font-medium text-brand-mid">${cost}</p>
+            <p className="font-mono tabular text-lg font-medium text-brand-mid">JD {cost}</p>
             <p className="mt-1 text-[10px] text-mist">cost</p>
           </div>
         </div>

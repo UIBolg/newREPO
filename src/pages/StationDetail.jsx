@@ -76,7 +76,7 @@ export default function StationDetail() {
         <section className="mt-6 flex items-center justify-between rounded-card border border-line bg-surface p-4">
           <div>
  <p className="text-[11px] tracking-[0.14em] text-mist">Price</p>
-            <p className="font-mono text-2xl font-bold text-brand-mid">${s.priceKwh.toFixed(2)} <span className="text-sm font-normal text-graphite">/ kWh</span></p>
+            <p className="font-mono text-2xl font-bold text-brand-mid">JD {s.priceKwh.toFixed(3)} <span className="text-sm font-normal text-graphite">/ kWh</span></p>
           </div>
           <div className="text-right">
  <p className="text-[11px] tracking-[0.14em] text-mist">Hours</p>

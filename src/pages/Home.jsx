@@ -25,10 +25,10 @@ function greeting() {
 const RING_RADIUS = 52
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS
 
-const AVG_MPH = 45 // used only to turn remaining range into a rough drive-time estimate
+const AVG_KMH = 72 // used only to turn remaining range into a rough drive-time estimate
 
-function driveTimeLabel(rangeMi) {
-  const totalMin = Math.round((rangeMi / AVG_MPH) * 60)
+function driveTimeLabel(rangeKm) {
+  const totalMin = Math.round((rangeKm / AVG_KMH) * 60)
   const h = Math.floor(totalMin / 60)
   const m = String(totalMin % 60).padStart(2, '0')
   return `${h}h ${m}m`
@@ -60,7 +60,7 @@ export default function Home() {
           <div className="min-w-0 flex-1">
             <p className="font-heading text-sm font-medium text-ink">Charge tonight for the best rate</p>
             <p className="mt-0.5 truncate text-xs text-graphite">
-              {chargingSuggestion.windowLabel} · ${chargingSuggestion.rateKwh.toFixed(2)}/kWh, {chargingSuggestion.savingsPct}% cheaper than now
+              {chargingSuggestion.windowLabel} · JD {chargingSuggestion.rateKwh.toFixed(3)}/kWh, {chargingSuggestion.savingsPct}% cheaper than now
             </p>
           </div>
         </motion.div>
@@ -122,9 +122,9 @@ export default function Home() {
             </div>
 
             <div className="mt-4 flex flex-col items-start gap-2">
-              <span className="font-mono text-2xl font-bold tabular text-ink">{vehicle.rangeMi} mi</span>
+              <span className="font-mono text-2xl font-bold tabular text-ink">{vehicle.rangeKm} km</span>
               <span className="rounded-pill border border-brand/30 bg-brand-tint px-3.5 py-1.5 font-mono text-sm font-medium text-brand-mid">
-                {driveTimeLabel(vehicle.rangeMi)}
+                {driveTimeLabel(vehicle.rangeKm)}
               </span>
               <p className="text-sm text-graphite">Remaining distance and time</p>
             </div>
@@ -140,7 +140,7 @@ export default function Home() {
                 <p className="text-xs text-graphite">energy</p>
               </div>
               <div>
-                <p className="font-mono text-xl font-bold tabular text-brand-mid">${weeklyStats.cost.toFixed(2)}</p>
+                <p className="font-mono text-xl font-bold tabular text-brand-mid">JD {weeklyStats.cost.toFixed(3)}</p>
                 <p className="text-xs text-graphite">spent</p>
               </div>
               <div>
@@ -170,7 +170,7 @@ export default function Home() {
             </span>
             <span className="flex-1">
               <span className="block font-medium text-ink">{nearest.name}</span>
-              <span className="block text-sm text-graphite">{nearest.distanceMi} mi · {nearest.total - nearest.occupied} of {nearest.total} free</span>
+              <span className="block text-sm text-graphite">{nearest.distanceKm} km · {nearest.total - nearest.occupied} of {nearest.total} free</span>
             </span>
             <span className="text-mist">›</span>
           </Link>

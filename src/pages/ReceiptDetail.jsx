@@ -10,7 +10,7 @@ export default function ReceiptDetail() {
     ['Date', r.date, false],
     ['Duration', `${r.mins} min`, true],
     ['Energy delivered', `${r.kwh} kWh`, true],
-    ['Rate', `$${(r.cost / r.kwh).toFixed(2)} / kWh`, true],
+    ['Rate', `JD ${(r.cost / r.kwh).toFixed(3)} / kWh`, true],
     ['Payment method', 'Visa •••• 4821', true],
   ]
   return (
@@ -19,7 +19,7 @@ export default function ReceiptDetail() {
       <main className="mx-auto max-w-md px-4 pt-3">
         <div className="rounded-card border border-line bg-surface p-5 text-center">
  <p className="text-[11px] tracking-[0.14em] text-mist">Total charged</p>
-          <p className="mt-1 font-mono text-4xl font-bold text-brand-mid">${r.cost.toFixed(2)}</p>
+          <p className="mt-1 font-mono text-4xl font-bold text-brand-mid">JD {r.cost.toFixed(3)}</p>
         </div>
 
         <div className="mt-4 divide-y divide-line rounded-card border border-line bg-surface">

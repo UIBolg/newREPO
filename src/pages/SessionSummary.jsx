@@ -10,12 +10,12 @@ export default function SessionSummary() {
   const station = stations.find((s) => s.id === id) ?? stations[0]
   const [paid, setPaid] = useState(false)
 
-  const session = location.state ?? { kwh: '0.0', cost: '0.00', mins: 0 }
+  const session = location.state ?? { kwh: '0.0', cost: '0.000', mins: 0 }
   const rows = [
     ['Station', station.name, false],
     ['Duration', `${session.mins} min`, true],
     ['Energy delivered', `${session.kwh} kWh`, true],
-    ['Rate', `$${station.priceKwh.toFixed(2)} / kWh`, true],
+    ['Rate', `JD ${station.priceKwh.toFixed(3)} / kWh`, true],
     ['Payment method', 'Visa •••• 4821', true],
   ]
 
@@ -28,7 +28,7 @@ export default function SessionSummary() {
           </svg>
         </span>
         <h1 className="mt-4 font-heading text-xl font-normal text-ink">Payment successful</h1>
-        <p className="mt-2 text-graphite">${session.cost} charged to Visa •••• 4821</p>
+        <p className="mt-2 text-graphite">JD {session.cost} charged to Visa •••• 4821</p>
         <button
           onClick={() => navigate('/home')}
           className="mt-6 rounded-xl bg-brand px-6 py-3 font-heading font-medium text-ink active:opacity-90"
@@ -45,7 +45,7 @@ export default function SessionSummary() {
       <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-4 pt-3">
         <div className="rounded-card border border-line bg-surface p-5 text-center">
           <p className="text-[11px] tracking-[0.14em] text-mist">Total amount due</p>
-          <p className="mt-1 font-mono text-4xl font-bold text-brand-mid">${session.cost}</p>
+          <p className="mt-1 font-mono text-4xl font-bold text-brand-mid">JD {session.cost}</p>
         </div>
 
         <div className="mt-4 divide-y divide-line rounded-card border border-line bg-surface">
@@ -61,7 +61,7 @@ export default function SessionSummary() {
           onClick={() => setPaid(true)}
           className="mt-auto w-full rounded-xl bg-brand py-4 text-center font-heading font-medium text-ink active:opacity-90"
         >
-          Pay ${session.cost}
+          Pay JD {session.cost}
         </button>
       </main>
     </div>
