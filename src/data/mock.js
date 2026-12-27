@@ -128,6 +128,29 @@ export const notifications = [
   { id: 'nt-3', kind: 'charging', title: 'Slot available', body: 'A connector just opened up at Uptown Parkade EV.', when: 'Yesterday', unread: false },
 ]
 
+export const chargingSuggestion = {
+  windowLabel: '11:00 PM – 2:00 AM',
+  rateKwh: 0.18,
+  savingsPct: 57,
+  targetPct: 80,
+}
+
+export const weeklyStats = {
+  kwh: 86.4,
+  cost: 34.12,
+  sessions: 4,
+  // Mon → Sun, kWh per day
+  dailyKwh: [8, 14, 0, 22, 6, 18, 18.4],
+}
+
+export const tripPresets = [
+  { id: 'tp-1', label: 'Downtown', distanceMi: 12 },
+  { id: 'tp-2', label: 'Airport', distanceMi: 34 },
+  { id: 'tp-3', label: "Mom's house", distanceMi: 96 },
+  { id: 'tp-4', label: 'Coast trip', distanceMi: 155 },
+  { id: 'tp-5', label: 'Lake cabin', distanceMi: 210 },
+]
+
 export const activeSession = {
   station: 'Cedar Ave Supercharge',
   connector: 'NACS',
