@@ -10,8 +10,9 @@ Sources with links are in each phase file. Status: **Done**, **Proposed** (waiti
 | 1. Analyze the idea | Approved 2026-12-27 |
 | 2. Research with real users | Secondary research only, no interviews. Approved 2026-12-27 |
 | 3. Define | Approved 2026-12-27 |
-| 4. Plan the solution | Finished, waiting for OK |
-| 5-7 | Not started |
+| 4. Plan the solution | Approved 2026-12-27 |
+| 5. Wireframes and test | Wireframes and test plan finished, waiting for OK. Test not done. |
+| 6-7 | Not started |
 
 ## Decisions
 
@@ -38,6 +39,8 @@ Sources with links are in each phase file. Status: **Done**, **Proposed** (waiti
 | D19 | 2026-12-27 | Reception, and an owner who is not a doctor, cannot see medical information | Health data is sensitive in Jordan (S22, summary only) | Proposed |
 | D20 | 2026-12-27 | Invoices come later, named as a known gap | Rivals offer billing, but it does not help the main story | Proposed |
 | D21 | 2026-12-27 | "Waiting list" has two tabs: in the clinic now, and wants an earlier time | The word has two meanings | Proposed |
+| D22 | 2026-12-27 | Dashboard A: the queue leads, calls stay visible at the side | People at the desk cannot wait. Assumption: check-in is more frequent than calls. | Proposed |
+| D23 | 2026-12-27 | Calendar A (doctors side by side) is the main view, "Free times" is one tap away | They answer different questions | Proposed |
 
 ## Changes
 
@@ -46,6 +49,8 @@ Sources with links are in each phase file. Status: **Done**, **Proposed** (waiti
 | 2026-12-27 | Plan: interviews with clinics | Public sources only | Designer's choice |
 | 2026-12-27 | Focus: "manage the clinic" | Focus: "keep today's schedule full" | Phase 1 showed that cheap Arabic tools with reminders already exist in Jordan |
 | 2026-12-27 | "Miscommunication by staff" (Phase 2) | "Miscommunication between parents and staff", and illness counted as 20.7% | Correction after reading the full table in S25 |
+| 2026-12-27 | Calendar: day and week view (Phase 4) | Day view and "Free times" for five working days | A week of three doctors is too crowded to read |
+| 2026-12-27 | Button "Arrived" | Button "Check in" | The same word was a button and a status |
 
 D4-D7 were in the Phase 1 report but were not confirmed one by one. They stay "Proposed". Phase 2 had no interviews, so they were checked only against published studies.
 
