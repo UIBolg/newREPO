@@ -1,0 +1,12 @@
+flowchart LR
+ A([Patient arrives]) --> B{Has a booking?}
+ B -- Yes --> C[Tap Arrived]
+ B -- No --> D[Add walk-in]
+ C --> E[One queue,<br/>clear order]
+ D --> E
+ E --> F[Doctor taps<br/>Next patient]
+ F --> G[With doctor]
+ G --> H[Done]
+ H --> I{Next visit?}
+ I -- Yes --> J([Book])
+ I -- No --> K([Finish])

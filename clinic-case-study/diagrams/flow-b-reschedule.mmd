@@ -1,0 +1,13 @@
+flowchart LR
+ A([Patient taps Change]) --> C[Open visit,<br/>tap Move]
+ B([Patient calls]) --> C
+ C --> D[Three near times.<br/>Old time stays safe]
+ D --> E{One suits?}
+ E -- Yes --> F[Save. New time<br/>sent in writing]
+ E -- No --> G[Calendar, cancel, or<br/>earlier-time list]
+ F --> H[Old slot is free]
+ G -- If moved or cancelled --> H
+ H --> I[See who wants<br/>an earlier time]
+ I --> J{Receptionist<br/>offers it?}
+ J -- Accepted --> K([Slot filled])
+ J -- No one --> L([Slot stays open<br/>for walk-ins])

@@ -1,0 +1,17 @@
+flowchart LR
+ 
+ W[Marketing website] --> S[Clinic sign-up] --> L[Log in]
+ L --> T[<b>Today</b><br/>queue, free slots,<br/>who needs a call]
+ T --> C[<b>Calendar</b><br/>day, week]
+ T --> N[<b>Needs a call</b><br/>the AI reminder]
+ T --> Q[<b>Waiting list</b>]
+ T --> P[<b>Patients</b>]
+ T --> R[<b>Reports</b><br/>owner; doctor sees own]
+ T --> G[<b>Settings</b><br/>owner; doctor sets own hours]
+ C --> C1[New visit]
+ C --> C2[Move visit]
+ N --> C2
+ Q --> Q1[In the clinic now]
+ Q --> Q2[Wants an earlier time]
+ P --> P1[Contact and visits<br/>everyone]
+ P --> P2[Medical information<br/>doctors only]

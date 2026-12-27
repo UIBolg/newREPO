@@ -1,0 +1,13 @@
+flowchart LR
+ A([Patient calls or comes]) --> B[New visit:<br/>name or phone]
+ B --> C{Found?}
+ C -- Yes --> E[Doctor and<br/>visit type]
+ C -- No --> D[Add name<br/>and phone] --> E
+ E --> F[Nearest free<br/>times first]
+ F --> G[Ask: earlier time?<br/>WhatsApp OK?]
+ G --> H{Still free?}
+ H -- No --> F
+ H -- Yes --> I[Saved]
+ I --> J{Message<br/>delivered?}
+ J -- Yes --> K([Patient has<br/>it in writing])
+ J -- No --> M([Call to confirm])

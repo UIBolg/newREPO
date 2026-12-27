@@ -9,8 +9,9 @@ Sources with links are in each phase file. Status: **Done**, **Proposed** (waiti
 |---|---|
 | 1. Analyze the idea | Approved 2026-12-27 |
 | 2. Research with real users | Secondary research only, no interviews. Approved 2026-12-27 |
-| 3. Define | Finished, waiting for OK |
-| 4-7 | Not started |
+| 3. Define | Approved 2026-12-27 |
+| 4. Plan the solution | Finished, waiting for OK |
+| 5-7 | Not started |
 
 ## Decisions
 
@@ -31,6 +32,12 @@ Sources with links are in each phase file. Status: **Done**, **Proposed** (waiti
 | D13 | 2026-12-27 | Top pain point is changing the visit, not forgetting it | Illness, family duties and bad times are common reasons (S2, S25) | Proposed |
 | D14 | 2026-12-27 | Evidence profiles instead of invented personas | No interviews | Proposed |
 | D15 | 2026-12-27 | No numeric target for no-shows | We have no starting number | Proposed |
+| D16 | 2026-12-27 | Start with a simple, visible rule instead of a learning model. The app calls it "Needs a call", not "AI". | Small clinics have little history; past missed visits were the best signal (S3) | Proposed |
+| D17 | 2026-12-27 | No percentage and no "high-risk patient" label. Give the reason in words. | A percentage looks exact but is not. The label should be about the visit, not the person. | Proposed |
+| D18 | 2026-12-27 | The app never cancels, moves, gives away a slot or marks "Did not come" alone | The receptionist stays in control | Proposed |
+| D19 | 2026-12-27 | Reception, and an owner who is not a doctor, cannot see medical information | Health data is sensitive in Jordan (S22, summary only) | Proposed |
+| D20 | 2026-12-27 | Invoices come later, named as a known gap | Rivals offer billing, but it does not help the main story | Proposed |
+| D21 | 2026-12-27 | "Waiting list" has two tabs: in the clinic now, and wants an earlier time | The word has two meanings | Proposed |
 
 ## Changes
 
@@ -47,6 +54,14 @@ D4-D7 were in the Phase 1 report but were not confirmed one by one. They stay "P
 The current list is A1-A6 in [phase-2-research-kit.md](phase-2-research-kit.md). None has been tested with users. Desk research result: A1 open, A2 supported in hospitals only, A3 and A4 partly supported, A5 no evidence, A6 mixed.
 
 "WhatsApp reminders work about as well as SMS" is also untested. Interviews cannot prove it, so it stays an open assumption.
+
+## New assumptions from Phase 4 (all need testing)
+
+- Reminders 2 days before and 1 day before.
+- "Missed 2 or more of the last 4 visits", after at least 3 visits; older than 12 months does not count.
+- 5 names on the call list before "Show all".
+- Queue order: booked time first, walk-ins in the gaps.
+- Open: the price of automatic WhatsApp messages for a clinic.
 
 ## Research limits
 

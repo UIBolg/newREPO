@@ -1,0 +1,17 @@
+flowchart LR
+ A([2 days before:<br/>reminder]) --> B{Answer?}
+ B -- Confirm --> C([Confirmed.<br/>No work])
+ B -- Cancel --> S([Slot is free])
+ B -- Change --> D[Needs a call]
+ B -- No reply --> E[Day before:<br/>second reminder]
+ E -- Still no reply --> D
+ E -- Confirm --> C
+ D --> F[Reason and one<br/>main button]
+ F --> G{Call result}
+ G -- Confirmed --> C
+ G -- Moved --> R([New time])
+ G -- Cancelled --> S
+ G -- No answer --> H[Try again.<br/>Slot is kept]
+ H --> I{Did they come?<br/>Receptionist decides}
+ I -- Yes --> K([Arrived])
+ I -- No --> M([Did not come,<br/>reason if known])
