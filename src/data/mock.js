@@ -6,6 +6,13 @@ export const vehicle = {
   connector: 'NACS',
 }
 
+// Default home address, set during registration. Personalizes the Home
+// header and gives "nearest charger" a real point of reference instead of
+// an unexplained device location.
+export const profile = {
+  homeAddress: 'Al-Abdali Boulevard, Amman',
+}
+
 // EV brands actually sold/available in the Jordanian market
 export const carBrands = [
   'Hyundai', 'Kia', 'Nissan', 'MG', 'BYD', 'JAC', 'Changan', 'Renault',

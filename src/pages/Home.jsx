@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import HomeHeader from '../components/HomeHeader'
@@ -27,6 +28,10 @@ const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS
 
 const AVG_KMH = 72 // used only to turn remaining range into a rough drive-time estimate
 
+// Full-charge range implied by the default mock battery/range pair, so the
+// displayed range stays proportional once battery comes from a real session.
+const FULL_RANGE_KM = Math.round(vehicle.rangeKm / (vehicle.batteryPct / 100))
+
 function driveTimeLabel(rangeKm) {
   const totalMin = Math.round((rangeKm / AVG_KMH) * 60)
   const h = Math.floor(totalMin / 60)
@@ -36,6 +41,18 @@ function driveTimeLabel(rangeKm) {
 
 export default function Home() {
   const nearest = stations[0]
+
+  const [batteryPct, setBatteryPct] = useState(vehicle.batteryPct)
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem('circuit-battery-pct')
+      if (stored !== null) {
+        const pct = Number(stored)
+        if (Number.isFinite(pct)) setBatteryPct(Math.max(0, Math.min(100, pct)))
+      }
+    } catch {}
+  }, [])
+  const rangeKm = Math.round(FULL_RANGE_KM * (batteryPct / 100))
 
   return (
     <div className="min-h-dvh bg-stone pb-24">
@@ -91,7 +108,7 @@ export default function Home() {
                   strokeWidth="10"
                   strokeLinecap="round"
                   strokeDasharray={RING_CIRCUMFERENCE}
-                  strokeDashoffset={RING_CIRCUMFERENCE * (1 - vehicle.batteryPct / 100)}
+                  strokeDashoffset={RING_CIRCUMFERENCE * (1 - batteryPct / 100)}
                   className="transition-all duration-700"
                 />
                 <defs>
@@ -103,7 +120,7 @@ export default function Home() {
               </svg>
               <div className="absolute flex flex-col items-center">
                 <span className="font-mono text-3xl font-bold leading-none tabular">
-                  {vehicle.batteryPct}
+                  {Math.round(batteryPct)}
                   <span className="text-base text-tile-fg/50">%</span>
                 </span>
               </div>
@@ -122,9 +139,9 @@ export default function Home() {
             </div>
 
             <div className="mt-4 flex flex-col items-start gap-2">
-              <span className="font-mono text-2xl font-bold tabular text-ink">{vehicle.rangeKm} km</span>
+              <span className="font-mono text-2xl font-bold tabular text-ink">{rangeKm} km</span>
               <span className="rounded-pill border border-brand/30 bg-brand-tint px-3.5 py-1.5 font-mono text-sm font-medium text-brand-mid">
-                {driveTimeLabel(vehicle.rangeKm)}
+                {driveTimeLabel(rangeKm)}
               </span>
               <p className="text-sm text-graphite">Remaining distance and time</p>
             </div>

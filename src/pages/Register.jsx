@@ -4,7 +4,7 @@ import StepProgress from '../components/StepProgress'
 import BrandLogo from '../components/BrandLogo'
 import { carBrands, carBrandMonograms, carModelsByBrand, chargerTypes } from '../data/mock'
 
-const TOTAL_STEPS = 3
+const TOTAL_STEPS = 4
 
 export default function Register() {
   const navigate = useNavigate()
@@ -23,6 +23,8 @@ export default function Register() {
   const [manualModel, setManualModel] = useState('')
   const [chargerType, setChargerType] = useState('')
 
+  const [homeAddress, setHomeAddress] = useState('')
+
   const [showLocationPrompt, setShowLocationPrompt] = useState(false)
 
   const filteredBrands = useMemo(() => {
@@ -40,12 +42,16 @@ export default function Register() {
   }
 
   function finish() {
+    try {
+      localStorage.setItem('circuit-home-address', homeAddress.trim())
+    } catch {}
     setShowLocationPrompt(true)
   }
 
   const step1Valid = phone.trim().length >= 7 && password.length >= 8
   const step2Valid = manualEntry ? manualBrand.trim().length > 0 : brand.length > 0
   const step3Valid = (modelOptions.length > 0 ? carModel.length > 0 : manualModel.trim().length > 0) && chargerType.length > 0
+  const step4Valid = homeAddress.trim().length > 0
 
   return (
     <div className="relative flex min-h-dvh flex-col overflow-hidden bg-stone">
@@ -310,6 +316,38 @@ export default function Register() {
             <button
               type="button"
               disabled={!step3Valid}
+              onClick={() => setStep(4)}
+              className="mt-auto rounded-xl bg-brand py-4 text-center font-heading font-medium text-ink active:opacity-90 disabled:bg-line disabled:text-disabled-text"
+            >
+              Continue
+            </button>
+          </div>
+        )}
+
+        {step === 4 && (
+          <div className="flex flex-1 flex-col">
+            <h1 className="font-heading text-2xl font-medium text-ink">Where's home?</h1>
+            <p className="mt-1 text-sm text-graphite">We'll use this to show you the chargers nearest home first.</p>
+
+            <label className="mt-7 flex flex-col gap-2">
+              <span className="text-[11px] font-normal tracking-[0.08em] text-graphite">Home address</span>
+              <div className="relative">
+                <span className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-mist">
+                  <PinIcon />
+                </span>
+                <input
+                  autoFocus
+                  value={homeAddress}
+                  onChange={(e) => setHomeAddress(e.target.value)}
+                  placeholder="e.g. Abdali, Amman"
+                  className="w-full rounded-xl border border-line bg-surface py-3 pr-4 pl-11 text-ink outline-none placeholder:text-mist focus:border-brand"
+                />
+              </div>
+            </label>
+
+            <button
+              type="button"
+              disabled={!step4Valid}
               onClick={finish}
               className="mt-auto rounded-xl bg-brand py-4 text-center font-heading font-medium text-ink active:opacity-90 disabled:bg-line disabled:text-disabled-text"
             >

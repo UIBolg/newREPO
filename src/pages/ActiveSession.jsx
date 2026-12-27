@@ -36,6 +36,11 @@ export default function ActiveSession() {
     if (done && !completeShown.current) {
       completeShown.current = true
       setShowComplete(true)
+      // Home's battery/range reads from the last completed session, not live
+      // car telemetry — write the ending level here, once, on real completion.
+      try {
+        localStorage.setItem('circuit-battery-pct', String(activeSession.targetBatteryPct))
+      } catch {}
     }
   }, [done])
 

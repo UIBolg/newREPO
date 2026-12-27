@@ -1,7 +1,18 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import NotifBell from './NotifBell'
+import { profile } from '../data/mock'
 
 export default function HomeHeader() {
+  const [homeAddress, setHomeAddress] = useState(profile.homeAddress)
+
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem('circuit-home-address')
+      if (stored) setHomeAddress(stored)
+    } catch {}
+  }, [])
+
   return (
     <header
       className="sticky top-0 z-10 flex items-center gap-3 bg-stone/80 px-4 pb-3.5 shadow-[0_1px_10px_rgba(20,23,28,0.05)] backdrop-blur-md"
@@ -23,7 +34,7 @@ export default function HomeHeader() {
           <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" strokeLinecap="round" strokeLinejoin="round" />
           <circle cx="12" cy="9.5" r="2.5" />
         </svg>
-        <span className="truncate font-heading text-xs font-medium">Amman, Jordan</span>
+        <span className="truncate font-heading text-xs font-medium">{homeAddress}</span>
       </Link>
 
       <NotifBell />
