@@ -1,4 +1,5 @@
 import { HashRouter, Routes, Route, Navigate } from 'react-router-dom'
+import DeviceFrame from './components/DeviceFrame'
 import Splash from './pages/Splash'
 import Onboarding from './pages/Onboarding'
 import Login from './pages/Login'
@@ -21,29 +22,31 @@ import Notifications from './pages/Notifications'
 export default function App() {
   return (
     <HashRouter>
-      <Routes>
-        <Route path="/" element={<Navigate to="/splash" replace />} />
-        <Route path="/splash" element={<Splash />} />
-        <Route path="/onboarding" element={<Onboarding />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<Register />} />
-        <Route path="/home" element={<Home />} />
-        <Route path="/notifications" element={<Notifications />} />
+      <DeviceFrame>
+        <Routes>
+          <Route path="/" element={<Navigate to="/splash" replace />} />
+          <Route path="/splash" element={<Splash />} />
+          <Route path="/onboarding" element={<Onboarding />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Register />} />
+          <Route path="/home" element={<Home />} />
+          <Route path="/notifications" element={<Notifications />} />
 
-        <Route path="/charge" element={<Charging />} />
-        <Route path="/charge/history" element={<ChargingHistory />} />
-        <Route path="/charge/history/:id" element={<ReceiptDetail />} />
-        <Route path="/charge/:id" element={<StationDetail />} />
-        <Route path="/charge/:id/reserve" element={<ReserveSlot />} />
-        <Route path="/charge/:id/connect" element={<ChargerConnect />} />
-        <Route path="/charge/:id/session" element={<ActiveSession />} />
-        <Route path="/charge/:id/summary" element={<SessionSummary />} />
+          <Route path="/charge" element={<Charging />} />
+          <Route path="/charge/history" element={<ChargingHistory />} />
+          <Route path="/charge/history/:id" element={<ReceiptDetail />} />
+          <Route path="/charge/:id" element={<StationDetail />} />
+          <Route path="/charge/:id/reserve" element={<ReserveSlot />} />
+          <Route path="/charge/:id/connect" element={<ChargerConnect />} />
+          <Route path="/charge/:id/session" element={<ActiveSession />} />
+          <Route path="/charge/:id/summary" element={<SessionSummary />} />
 
-        <Route path="/profile" element={<Profile />} />
-        <Route path="/profile/vehicles" element={<Vehicles />} />
-        <Route path="/profile/payment-methods" element={<PaymentMethods />} />
-        <Route path="/profile/settings" element={<Settings />} />
-      </Routes>
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/profile/vehicles" element={<Vehicles />} />
+          <Route path="/profile/payment-methods" element={<PaymentMethods />} />
+          <Route path="/profile/settings" element={<Settings />} />
+        </Routes>
+      </DeviceFrame>
     </HashRouter>
   )
 }

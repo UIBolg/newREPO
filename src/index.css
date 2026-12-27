@@ -51,6 +51,17 @@ html {
   color-scheme: light;
 }
 
+/* Desktop preview: each page sets min-h-dvh against the real browser
+   viewport. Inside the fixed-size phone frame (DeviceFrame, App.jsx) that
+   would make pages taller than the frame itself, so above the frame's own
+   breakpoint, resolve it against the frame's height instead. Below it
+   (actual phones), min-h-dvh is untouched. */
+@media (min-width: 640px) {
+  .min-h-dvh {
+    min-height: 100%;
+  }
+}
+
 html[data-app-theme="dark"] {
   color-scheme: dark;
 
