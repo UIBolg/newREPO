@@ -1,6 +1,6 @@
 # Phase 2: Research kit
 
-Concept project. Status: **ready to use, no interviews done yet.** This file contains questions only. It has no answers, because none exist yet.
+Concept project. Status: **not used.** On 27 December 2026 the designer chose public sources only. See [phase-2-secondary-research.md](phase-2-secondary-research.md). The kit stays here in case interviews become possible. This file contains questions only. It has no answers, because none exist yet.
 
 Arabic version of all scripts: [phase-2-scripts-arabic.md](phase-2-scripts-arabic.md). Question numbers are the same in both languages.
 Notes table: [phase-2-notes.csv](phase-2-notes.csv), opens in Excel or Google Sheets.

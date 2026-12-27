@@ -8,7 +8,7 @@ Sources with links are in each phase file. Status: **Done**, **Proposed** (waiti
 | Phase | Status |
 |---|---|
 | 1. Analyze the idea | Approved 2026-12-27 |
-| 2. Research with real users | Kit ready, waiting for real answers |
+| 2. Research with real users | Secondary research only, no interviews. Finished, waiting for OK |
 | 3-7 | Not started |
 
 ## Decisions
@@ -22,18 +22,24 @@ Sources with links are in each phase file. Status: **Done**, **Proposed** (waiti
 | D5 | 2026-12-27 | Make moving an appointment as easy as confirming it | Forgetting was 57% of reasons in one study and 4% in another (S4, S2) | Proposed |
 | D6 | 2026-12-27 | AI is a short call list with reasons. It never refuses or double-books a patient. | Past no-shows were the best signal (S3); calls to high-risk patients help (S8) | Proposed |
 | D7 | 2026-12-27 | Design for Jordan only. Saudi Arabia and the UAE are a short "what would change" section. | Different insurance, invoice and data rules | Proposed |
+| D8 | 2026-12-27 | Continue with public sources only. All insights are labeled secondary research. | Designer's choice | Done |
+| D9 | 2026-12-27 | "Today" screen treats booked and walk-in patients equally | Booking share in small clinics is unknown | Proposed |
+| D10 | 2026-12-27 | Short daily call list, one clear action per patient, all outcomes in one place | English pilot: staff unsure whom to call, some could not rebook (S24) | Proposed |
+| D11 | 2026-12-27 | Risk hint uses visit history only; show who was not contacted | Some staff appeared to skip certain patients (S24) | Proposed |
+| D12 | 2026-12-27 | Written confirmation right after booking | Staff miscommunication was a reason in Jordan (S25) | Proposed |
 
 ## Changes
 
 | Date | Before | After | Reason |
 |---|---|---|---|
+| 2026-12-27 | Plan: interviews with clinics | Public sources only | Designer's choice |
 | 2026-12-27 | Focus: "manage the clinic" | Focus: "keep today's schedule full" | Phase 1 showed that cheap Arabic tools with reminders already exist in Jordan |
 
-D4-D7 were in the Phase 1 report but were not confirmed one by one. They stay "Proposed" and are tested in Phase 2.
+D4-D7 were in the Phase 1 report but were not confirmed one by one. They stay "Proposed". Phase 2 had no interviews, so they were checked only against published studies.
 
 ## Riskiest assumptions
 
-The current list is A1-A6 in [phase-2-research-kit.md](phase-2-research-kit.md). None has been tested yet.
+The current list is A1-A6 in [phase-2-research-kit.md](phase-2-research-kit.md). None has been tested with users. Desk research result: A1 open, A2 supported in hospitals only, A3 and A4 partly supported, A5 no evidence, A6 mixed.
 
 "WhatsApp reminders work about as well as SMS" is also untested. Interviews cannot prove it, so it stays an open assumption.
 

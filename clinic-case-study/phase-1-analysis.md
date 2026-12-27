@@ -87,7 +87,7 @@ This is the most useful finding for design. A reminder helps people who *forgot*
 | Attendance was 67.8% with no reminder, 78.6% with a text and 80.3% with a phone call | International review of trials | 2013 | [S6] |
 | With text reminders, no-shows were 15% instead of 21%. Several reminders worked better than one. | International review, 21 studies | 2016 | [S7] |
 | Phone calls to high-risk patients cut no-shows by about 39% (3 trials, moderate certainty) | High-income countries | 2022 | [S8] |
-| Risk-based calls *on top of* automatic reminders: 33% missed instead of 36% | USA, one clinic, randomized | 2022-23 publication | [S9] |
+| Risk-based calls *on top of* automatic reminders: 33% missed instead of 36% | USA, one clinic, randomized | 2023 | [S9] |
 | A patient's past no-shows were by far the best sign of a future no-show. Age, gender and nationality told very little. | Saudi Arabia | 2014 data | [S3] |
 
 Be careful with the UAE result, where no-shows were cut in half [S5]:
@@ -196,8 +196,8 @@ Label: **ASSUMPTION**. Clinicy says its reminders adapt to patient behavior, so 
 | S5 | [AI and no-shows in primary care, *JMIR Formative Research*](https://formative.jmir.org/2025/1/e64936) | UAE | 2025 | Opened (PMC copy) |
 | S6 | [Mobile message reminders, Cochrane review](https://www.cochrane.org/CD007458) | International | 2013 | Opened. Trials up to August 2012. |
 | S7 | [Digital notifications and attendance, *BMJ Open*](https://bmjopen.bmj.com/content/6/10/e012116.full) | International | 2016 | Abstract read (PMC copy) |
-| S8 | [Prediction-based actions against no-shows, systematic review](https://pmc.ncbi.nlm.nih.gov/articles/PMC9933067/) | USA, Italy, Singapore, Spain | Searches up to July 2022 | Opened |
-| S9 | [Risk-based reminder calls, randomized, MetroHealth](https://pmc.ncbi.nlm.nih.gov/articles/PMC10150669/) | USA | Check exact year | Opened |
+| S8 | [Prediction-based actions against no-shows, systematic review](https://pmc.ncbi.nlm.nih.gov/articles/PMC9933067/) | USA, Italy, Singapore, Spain | 2022 | Opened |
+| S9 | [Risk-based reminder calls, randomized, MetroHealth](https://pmc.ncbi.nlm.nih.gov/articles/PMC10150669/) | USA | 2023 | Opened |
 | S10 | [Patient satisfaction, Jordan University Hospital clinics](https://jhmhp.amegroups.org/article/view/4837/html) | Jordan | 2019 | Opened |
 | S11 | [TebbDesk](https://tebbdesk.com/) | Jordan | Read Dec 2026 | Opened, company page |
 | S12 | [Eyadati by JoPython](https://www.sijllat.com/) | Jordan | Read Dec 2026 | Opened, company page |
