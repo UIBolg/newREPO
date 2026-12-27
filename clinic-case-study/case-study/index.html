@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Fewer empty chairs tomorrow</title>
+<meta name="claude:search" content="UX case study of Dawr, a concept clinic app for small clinics in Jordan, in Arabic and English. The reader scrolls through the problem, research, decisions, three visual directions, final screens and how success would be measured. Aubergine cover with a grid of tomorrow's visits. Also: portfolio page, product design story, no-show reduction.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600&amp;family=IBM+Plex+Sans+Arabic:wght@400;600&amp;display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1218);--ink:light-dark(#241a21,#f5edf2);--mid:light-dark(#62555d,#c3b4bd);--line:light-dark(#ddd5da,#4a3a44);--soft:light-dark(#f3e7ee,#2c1d27);--link:light-dark(#5a1f46,#f0bfdb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 'IBM Plex Sans Arabic',Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,dt{font-family:Alexandria,Arial,sans-serif;font-weight:600;text-wrap:balance}
+header{background:#5a1f46;color:#fff;padding:64px 24px 72px}
+header>div{max-width:1120px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:48px;align-items:center}
+h1{font-size:clamp(36px,5.4vw,52px);line-height:1.2;margin:0 0 20px}
+header p{margin:0 0 16px;font-size:19px;max-width:32em}header .note{font-size:16px;margin:0}
+.day{background:#fff;color:#241a21;border-radius:16px;padding:24px}
+.day b{display:block;font:600 18px/1.5 Alexandria,Arial,sans-serif;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
+.grid i{height:52px;border-radius:7px;background:#5a1f46}.grid .a{background:#f2b34c;border:1px solid #7a4a00}.grid .f{background:#fff;border:1px dashed #8a7b84}
+.day p{margin:16px 0 0;font-size:15px}
+nav{position:sticky;top:0;z-index:1;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto}
+nav div{max-width:1168px;margin:auto;padding:0 12px;display:flex}
+nav a{flex:none;display:flex;align-items:center;min-height:48px;padding:0 12px;text-decoration:none;font-size:16px;color:var(--ink)}
+nav a:hover{background:var(--soft)}
+a{color:var(--link)}:focus-visible{outline:3px solid var(--link);outline-offset:-3px}
+main{max-width:1168px;margin:auto;padding:0 24px 72px}
+section{padding-top:72px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+h2{font-size:clamp(26px,3.6vw,34px);line-height:1.35;margin:0}h3{font-size:20px;line-height:1.5;margin:24px 0 0}
+section>p,section>ul,section>table{max-width:680px;width:100%;margin:0}
+ul{padding-inline-start:22px}li+li{margin-top:8px}
+figure{margin:12px 0}figure a{display:block}img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+figcaption{margin-top:8px;font-size:15px;line-height:1.5;color:var(--mid)}
+.pair,.trio{display:grid;gap:8px 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start}.trio{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;margin:8px 0;padding:24px;background:var(--soft);border-radius:12px}
+dt{font-size:38px;line-height:1.3}dd{margin:0;font-size:16px;line-height:1.55}
+table{border-collapse:collapse}th,td{text-align:start;padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;color:var(--mid);font-size:15px}
+footer{border-top:1px solid var(--line);margin-top:72px;padding-top:24px;font-size:15px;color:var(--mid)}
+</style></head><body>
+<header><div><div><h1>Fewer empty chairs tomorrow</h1><p>How I designed Dawr, a clinic tool that helps the front desk save tomorrow’s visits before they are lost.</p><p class="note">Concept project. The clinic and all patients are made up.</p></div>
+<div class="day"><b>Tomorrow, three doctors</b><div class="grid" role="img" aria-label="24 visits: 19 confirmed, 5 need a call. 3 times are free."><i class="x"></i><i class="a"></i><i class="x"></i><i class="x"></i><i class="f"></i><i class="x"></i><i class="a"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="a"></i><i class="x"></i><i class="x"></i><i class="f"></i><i class="x"></i><i class="x"></i><i class="a"></i><i class="f"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="a"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i></div><p>19 visits are confirmed. The five amber ones need a call. Three times are still free.</p></div></div></header>
+<nav aria-label="Sections"><div><a href="#summary">Summary</a><a href="#problem">Problem</a><a href="#decisions">Decisions</a><a href="#final">Final design</a><a href="#results">Results</a><a href="#reflection">Reflection</a></div></nav>
+<main><section id="summary"><h2>30-second summary</h2>
+<p>Patients miss visits. In small clinics, one receptionist has to remind them, answer them, move them and fill the empty times, while people stand at the desk.</p>
+<p>I designed <strong>Dawr</strong> (دَور, “turn” in Arabic) for clinics of 1 to 5 doctors, starting with Jordan. It sends the reminders by itself and shows the receptionist only the few visits that need a person, with the reason.</p>
+<ul><li><strong>What it is:</strong> a concept project. No clinic uses it.</li><li><strong>What I did:</strong> research from published studies, product plan, wireframes, visual design, design system, in English and Arabic.</li><li><strong>What I have not done yet:</strong> test it with real receptionists. So this page has no results, only how I would measure them.</li></ul>
+<figure><a href="img/design-screens-Main.webp"><img src="img/design-screens-Main.webp" alt="The Today screen. The queue is on the left, and tomorrow’s five calls are on the right." width="1600" height="1162"></a><figcaption>The receptionist’s first screen: who is here now, and which visits tomorrow need a call.</figcaption></figure>
+</section><section id="problem"><h2>The empty chair nobody planned for</h2>
+<p>I wanted to know if missed visits are a real problem here, and not only in American articles.</p>
+<dl class="facts"><div><dt>45.1%</dt><dd>of appointments missed per patient on average<br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5798732/">University hospital, Jordan, 2014-15</a></dd></div><div><dt>41.3%</dt><dd>after a new 15 JOD fee for coming without an appointment<br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5798732/">Same hospital, Jordan, 2014-15</a></dd></div><div><dt>11.3%</dt><dd>of 1.09 million appointments missed<br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6894458/">Specialist hospital, Saudi Arabia, 2014</a></dd></div></dl>
+<p>The fee helped only a little. That made me think the answer is not to punish patients.</p>
+<p>One honest limit: these are big hospitals. I found no public numbers for small private clinics in Jordan, Saudi Arabia or the UAE.</p>
+</section><section id="role"><h2>My role</h2>
+<p>This is a solo concept project. I set the goal, the users, the market and the rules, and chose the main story. I approved the new focus and each phase up to the product plan.</p>
+<p>I worked with an AI assistant. It searched and read the published studies, recommended options, and drew the screens and wrote the text from my brief. My strictest rule for it was simple: never invent an interview, a quote, a test or a number.</p>
+</section><section id="research"><h2>Learning without interviews</h2>
+<p>I decided to use public sources only, so there are no interviews in this project. The research covers hospital studies from Jordan and Saudi Arabia, a review of prediction tools, an evaluation of a pilot in England, and the websites of five competitors.</p>
+<p>I did not make personas with invented names and quotes. I wrote what is known about each user, what I am guessing, and what nobody has told me yet.</p>
+<p>Then the research changed the project. Arabic clinic software with WhatsApp reminders is already sold in Jordan, and it is cheap. “Manage your clinic” was not a new idea. So I moved the focus to one smaller job: <strong>keep the schedule full</strong>.</p>
+</section><section id="insights"><h2>It is not only about forgetting</h2>
+<p><strong>Life gets in the way.</strong> In a children’s dental study in Jordan, parents named illness (20.7%) and family duties (15.5%) more than forgetting (11.2%). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11556521/">Jordan, 2023-24</a>. A reminder alone does not help someone who cannot come. Moving the visit does.</p>
+<p><strong>Staff need to know whom to call.</strong> In a pilot in England, staff were unsure which patients to call, and some callers could not rebook the visit themselves. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12718563/">England, 2025</a>.</p>
+<p><strong>Calling the right people works.</strong> Phone calls to high-risk patients cut missed visits by about 39% across three trials. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9933067/">review of high-income countries, 2022</a>. Past missed visits were the best signal in the Saudi study. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6894458/">Saudi Arabia, 2014</a>.</p>
+<p><strong>Someone often wants the empty time.</strong> At a large US provider, patients accepted an earlier time for 24.6% of waitlisted appointments. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11938453/">USA, 2023</a>.</p>
+<p>So my main question became: <strong>how might we show the few patients who need a call, and leave the rest alone?</strong></p>
+<figure><a href="img/diagrams-flow-d-risk.webp"><img src="img/diagrams-flow-d-risk.webp" alt="Flow chart: from reminder to reply, to the call list, to the result of the call." width="1600" height="415" loading=lazy></a><figcaption>The main flow. Most patients never reach the call list.</figcaption></figure>
+</section><section id="decisions"><h2>Five choices, and what each one cost</h2>
+<h3>The queue leads, the calls stay visible</h3>
+<p>I drew two first screens. In A, the people at the desk come first. In B, the calls come first. I chose A, because a person standing in front of you cannot wait. The cost: on a busy morning, calls are easier to ignore.</p>
+<div class="pair"><figure><a href="img/wireframes-Main.webp"><img src="img/wireframes-Main.webp" alt="Wireframe A with the queue as the largest part" width="1200" height="844" loading=lazy></a><figcaption>A: the queue leads (chosen)</figcaption></figure><figure><a href="img/wireframes-Dashboard-B.webp"><img src="img/wireframes-Dashboard-B.webp" alt="Wireframe B with the call list as the largest part" width="1200" height="1059" loading=lazy></a><figcaption>B: the calls lead</figcaption></figure></div>
+<h3>A reason in words, not a score</h3>
+<p>The app never says “72% risk”. It says “Missed 2 of the last 4 visits”. The receptionist can check it, explain it, or remove the name. The cost: a simple rule will miss some patients that a trained model could find.</p>
+<figure><a href="img/design-screens-Needs-a-call.webp"><img src="img/design-screens-Needs-a-call.webp" alt="The Needs a call screen: five names, the reason for Lama Jaber, the phone number and five possible results." width="1600" height="1125" loading=lazy></a><figcaption>The reason comes before the phone number.</figcaption></figure>
+<h3>The app suggests, a person decides</h3>
+<p>Dawr never cancels, moves or gives away a visit alone. The cost is a few more taps every day. I accept it, because a wrong automatic change can cost a patient their visit.</p>
+<h3>Moving a visit is as easy as confirming it</h3>
+<p>During the call, the receptionist sees three near times and one button. The old time is kept until the new one is saved.</p>
+<figure><a href="img/design-screens-Calendar.webp"><img src="img/design-screens-Calendar.webp" alt="The calendar with three doctors side by side and a panel to move Rami’s visit." width="1600" height="1088" loading=lazy></a><figcaption>Moving a visit without leaving the calendar.</figcaption></figure>
+<h3>The front desk does not see medical notes</h3>
+<p>Names, phone numbers and times are enough to do the job. The cost: sometimes the receptionist has to ask the doctor.</p>
+<div class="pair"><figure><a href="img/design-screens-Patient.webp"><img src="img/design-screens-Patient.webp" alt="The patient profile for the receptionist, with medical information locked" width="1200" height="853" loading=lazy></a><figcaption>What the receptionist sees</figcaption></figure><figure><a href="img/design-screens-Patient-doctor.webp"><img src="img/design-screens-Patient-doctor.webp" alt="The patient profile for the doctor, with medical notes" width="1200" height="900" loading=lazy></a><figcaption>What the doctor sees</figcaption></figure></div>
+</section><section id="iterations"><h2>What changed on the way</h2>
+<p>These changes came from research and from checking the screens, not from user tests.</p>
+<ul><li><strong>The focus.</strong> From “manage the clinic” to “keep the schedule full”, after I saw what competitors already sell.</li><li><strong>The week view.</strong> Three doctors in one week was too crowded to read. It became “Free times”: only the times you can book.</li><li><strong>One word, two meanings.</strong> “Arrived” was a button and also a status. The button is now “Check in”.</li><li><strong>A button that answered for you.</strong> On the call screen, “Confirmed” looked already chosen. Now all results look the same until you pick one.</li></ul>
+<div class="pair"><figure><a href="img/wireframes-Calendar-B.webp"><img src="img/wireframes-Calendar-B.webp" alt="Grey wireframe of the free times view" width="1200" height="780" loading=lazy></a><figcaption>Free times, wireframe</figcaption></figure><figure><a href="img/design-screens-Free-times.webp"><img src="img/design-screens-Free-times.webp" alt="Final design of the free times view" width="1200" height="780" loading=lazy></a><figcaption>Free times, final</figcaption></figure></div>
+</section><section id="visual"><h2>A clinic that does not look like a hospital</h2>
+<p>I compared three directions. Green was friendly, but green already means “confirmed”. Black and red was very clear, but red in a clinic feels like an emergency.</p>
+<p>I went with a deep aubergine. It says nothing medical and nothing urgent, so the other colors can keep their jobs: green for confirmed, amber for “needs a person”, red only for errors, cancelling and allergies. A missed visit is amber, not red. We do not know why the person did not come.</p>
+<div class="trio"><figure><a href="img/design-screens-Direction-1.webp"><img src="img/design-screens-Direction-1.webp" alt="Direction 1, Warm desk, aubergine and amber" width="1200" height="1228" loading=lazy></a><figcaption>Warm desk (chosen)</figcaption></figure><figure><a href="img/design-screens-Direction-2.webp"><img src="img/design-screens-Direction-2.webp" alt="Direction 2, Pine and apricot, green" width="1200" height="1228" loading=lazy></a><figcaption>Pine and apricot</figcaption></figure><figure><a href="img/design-screens-Direction-3.webp"><img src="img/design-screens-Direction-3.webp" alt="Direction 3, Appointment book, black and red" width="1200" height="1228" loading=lazy></a><figcaption>Appointment book</figcaption></figure></div>
+<p>The small grid became the sign of the product. One row is one doctor, one box is one visit. You see tomorrow in a second: full, at risk, or free.</p>
+<figure><a href="img/design-screens-System-2.webp"><img src="img/design-screens-System-2.webp" alt="Icons, buttons, inputs, status tags, calendar items and the tomorrow grid." width="1600" height="1505" loading=lazy></a><figcaption>The parts every screen is built from.</figcaption></figure>
+</section><section id="final"><h2>The final design, in two directions</h2>
+<p>Arabic is not a translation at the end. The whole layout turns: the menu, the calendar, the arrows. Phone numbers and times still read left to right.</p>
+<div class="pair"><figure><a href="img/design-screens-Main.webp"><img src="img/design-screens-Main.webp" alt="Today screen in English" width="1200" height="872" loading=lazy></a><figcaption>English</figcaption></figure><figure><a href="img/design-screens-Main-ar.webp"><img src="img/design-screens-Main-ar.webp" alt="Today screen in Arabic, right to left" width="1200" height="872" loading=lazy></a><figcaption>Arabic</figcaption></figure></div>
+<p>I also designed the moments when things do not go as planned: nothing to do, loading, no internet, and a change you can undo.</p>
+<div class="pair"><figure><a href="img/design-screens-Needs-a-call-moved.webp"><img src="img/design-screens-Needs-a-call-moved.webp" alt="Success message with undo after a visit was moved" width="1200" height="938" loading=lazy></a><figcaption>Success, with undo</figcaption></figure><figure><a href="img/design-screens-Needs-a-call-error.webp"><img src="img/design-screens-Needs-a-call-error.webp" alt="Error message with a try again button" width="1200" height="581" loading=lazy></a><figcaption>No internet</figcaption></figure></div>
+<p>The owner gets one page of numbers, including a hard one: who was on the call list and was never contacted. All numbers in this picture are sample data.</p>
+<figure><a href="img/design-screens-Reports.webp"><img src="img/design-screens-Reports.webp" alt="Owner report with sample data for December 2026." width="1600" height="950" loading=lazy></a><figcaption>Sample data for the design. Not real results.</figcaption></figure>
+<figure><a href="img/design-screens-Website.webp"><img src="img/design-screens-Website.webp" alt="The marketing website with the tomorrow grid at the top." width="1600" height="2519" loading=lazy></a><figcaption>The marketing website. No invented customers, numbers or quotes.</figcaption></figure>
+</section><section id="results"><h2>How I would know it works</h2>
+<p>There are no results yet. I have a test ready: five people who work at a clinic front desk, five tasks, about 30 minutes each, in Arabic. The rules for what to change are already written, so I cannot bend them later.</p>
+<p>In a real clinic I would measure four weeks before and four weeks after:</p>
+<table><thead><tr><th scope="col">Measure</th><th scope="col">What I hope to see</th></tr></thead><tbody><tr><td>Missed visits ÷ booked visits</td><td>Goes down</td></tr><tr><td>Visits changed in time ÷ booked visits</td><td>Goes up. This is good news.</td></tr><tr><td>Free times filled again ÷ free times</td><td>Goes up</td></tr><tr><td>Patients contacted ÷ patients on the call list</td><td>Close to all</td></tr><tr><td>Time spent on reminders</td><td>Does not go up</td></tr></tbody></table>
+<p>I set no target like “30% fewer missed visits”. I have no starting number for a small clinic, so any target would be a guess.</p>
+</section><section id="reflection"><h2>What I take with me</h2>
+<p>The biggest lesson was that the first idea already existed. Finding that out early made the project smaller and clearer.</p>
+<p>The weak point is clear too. No receptionist in Jordan has told me that I am right. Maybe calls are not their biggest problem. Maybe five names is too many on a Sunday morning.</p>
+<p>So my next step is not another screen. It is a chair next to a front desk, and a morning of watching.</p>
+</section>
+<footer>Dawr is a working name. Research notes are from published sources, and each number links to its source. No users were interviewed or tested.</footer></main>
+</body></html>

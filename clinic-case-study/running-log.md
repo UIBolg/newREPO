@@ -11,8 +11,9 @@ Sources with links are in each phase file. Status: **Done**, **Proposed** (waiti
 | 2. Research with real users | Secondary research only, no interviews. Approved 2026-12-27 |
 | 3. Define | Approved 2026-12-27 |
 | 4. Plan the solution | Approved 2026-12-27 |
-| 5. Wireframes and test | Wireframes and test plan finished, waiting for OK. Test not done. |
-| 6-7 | Not started |
+| 5. Wireframes and test | Wireframes and test plan finished. Designer said “finish all the steps” on 2026-12-27. **Test not done.** |
+| 6. Visual design | Finished 2026-12-27, waiting for the designer's review |
+| 7. Case study | Written 2026-12-27, waiting for the designer's review |
 
 ## Decisions
 
@@ -41,6 +42,12 @@ Sources with links are in each phase file. Status: **Done**, **Proposed** (waiti
 | D21 | 2026-12-27 | "Waiting list" has two tabs: in the clinic now, and wants an earlier time | The word has two meanings | Proposed |
 | D22 | 2026-12-27 | Dashboard A: the queue leads, calls stay visible at the side | People at the desk cannot wait. Assumption: check-in is more frequent than calls. | Proposed |
 | D23 | 2026-12-27 | Calendar A (doctors side by side) is the main view, "Free times" is one tap away | They answer different questions | Proposed |
+| D24 | 2026-12-27 | Finish Phases 6 and 7 without stopping, and before the usability test | Designer's request | Done |
+| D25 | 2026-12-27 | Visual direction 1, "Warm desk" (aubergine and amber). Recommended and used by the assistant, because the designer asked to finish. | Green clashes with "confirmed"; red feels like an emergency | Proposed |
+| D26 | 2026-12-27 | A missed visit is amber, not red | We do not know why the person did not come | Proposed |
+| D27 | 2026-12-27 | The "tomorrow grid" is the sign of the product | Shows full, at risk and free in one look | Proposed |
+| D28 | 2026-12-27 | Working name "Dawr / دَور" (turn) | Short, and works in both languages. Trademark not checked. | Proposed |
+| D29 | 2026-12-27 | Doctors see reports about their own visits only | The owner needs the whole clinic; a doctor does not | Proposed |
 
 ## Changes
 
@@ -51,6 +58,8 @@ Sources with links are in each phase file. Status: **Done**, **Proposed** (waiti
 | 2026-12-27 | "Miscommunication by staff" (Phase 2) | "Miscommunication between parents and staff", and illness counted as 20.7% | Correction after reading the full table in S25 |
 | 2026-12-27 | Calendar: day and week view (Phase 4) | Day view and "Free times" for five working days | A week of three doctors is too crowded to read |
 | 2026-12-27 | Button "Arrived" | Button "Check in" | The same word was a button and a status |
+| 2026-12-27 | Call results: "Confirmed" looked already chosen (wireframe) | All results look the same until one is picked | It answered for the receptionist |
+| 2026-12-27 | Test with English wireframes | Test with the finished Arabic screens | The testers work in Arabic |
 
 D4-D7 were in the Phase 1 report but were not confirmed one by one. They stay "Proposed". Phase 2 had no interviews, so they were checked only against published studies.
 

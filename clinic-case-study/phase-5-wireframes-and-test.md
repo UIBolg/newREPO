@@ -1,6 +1,6 @@
 # Phase 5: Wireframes and usability test
 
-Status: wireframes finished. **The usability test has not been done.** There are no test results in this file.
+Status: wireframes finished. The designer said to continue to Phase 6 before testing. **The usability test has not been done.** There are no test results in this file.
 All patients, doctors and the clinic are fake. Grey only: colors and style come in Phase 6.
 
 Canvas with all screens: https://claude.ai/artifact/NLBAKakrKkpinZMDvnt8Qm (private to the designer until shared)
@@ -53,14 +53,16 @@ The Arabic version is drawn right to left now, so layout problems show early: ![
 
 ## 4. Usability test plan
 
-**Goal:** find what confuses people before we add colors.
+**Goal:** find what confuses people before anyone builds this.
+
+**Update, 2026-12-27:** use the finished Arabic screens for the test: [Dawr clinic design](https://claude.ai/artifact/8iYKpU5HnCSbBrn9yXEDLB), page “Screens, Arabic”. The names match the tasks: سلمى and يوسف wait, باسل is late, رامي wants to change, لمى is on the list. Only task 5 still needs the grey wireframes, because Dashboard B was not drawn in color or in Arabic.
 
 | | |
 |---|---|
 | Who | 5 people who work, or have worked, at a clinic front desk in Jordan. If you cannot find 5, use other front-desk workers and write that down. |
 | How long | About 30 minutes each |
 | Where | In person or a video call with screen sharing |
-| Language | Speak Arabic. The test screens are in English, except one. If a person does not read English well, wait for an Arabic set. **Ask me and I will make it before you start.** |
+| Language | Speak Arabic. The finished screens are in Arabic and English. For Dashboard B in task 5, explain the English words. |
 | Tool | Open the canvas and press Play. The menu and the main buttons move between screens. Other buttons do nothing. |
 | Real or fake data | Fake only. Ask people not to name real patients. |
 
