@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import NotifBell from './NotifBell'
 
-export default function HomeHeader({ onFindClick }) {
+export default function HomeHeader() {
   return (
     <header
       className="sticky top-0 z-10 flex items-center gap-3 bg-stone/80 px-4 pb-3.5 shadow-[0_1px_10px_rgba(20,23,28,0.05)] backdrop-blur-md"
@@ -25,18 +25,6 @@ export default function HomeHeader({ onFindClick }) {
         </svg>
         <span className="truncate font-heading text-xs font-medium">Portland, OR</span>
       </Link>
-
-      <button
-        type="button"
-        onClick={onFindClick}
-        aria-label="Find a station"
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line text-ink transition-colors active:bg-brand-tint/40"
-      >
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
-          <circle cx="11" cy="11" r="7" />
-          <path d="m21 21-3.8-3.8" strokeLinecap="round" />
-        </svg>
-      </button>
 
       <NotifBell />
     </header>
