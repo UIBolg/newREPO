@@ -164,7 +164,7 @@ export default function Home() {
                   key={trip.id}
                   type="button"
                   onClick={() => setSelectedTripId(trip.id)}
-                  className={`shrink-0 whitespace-nowrap rounded-pill border px-3.5 py-2 font-heading text-xs font-medium transition-colors ${
+                  className={`flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-pill border px-3.5 font-heading text-xs font-medium transition-colors ${
                     active ? 'border-brand bg-brand text-ink' : 'border-line bg-surface text-graphite active:bg-brand-tint/30'
                   }`}
                 >
@@ -184,11 +184,28 @@ export default function Home() {
             }`}
           >
             <span
-              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-lg ${
+              aria-hidden="true"
+              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
                 state === 'success' ? 'text-success' : state === 'warning' ? 'text-warning' : 'text-danger'
               }`}
             >
-              {state === 'success' ? '✓' : state === 'warning' ? '!' : '✕'}
+              {state === 'success' && (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+                  <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              )}
+              {state === 'warning' && (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+                  <path d="M12 9v4" strokeLinecap="round" />
+                  <path d="M10.3 4.4 2.9 17a1.6 1.6 0 0 0 1.4 2.4h15.4a1.6 1.6 0 0 0 1.4-2.4L13.7 4.4a1.6 1.6 0 0 0-2.8 0Z" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M12 16.2v.1" strokeLinecap="round" />
+                </svg>
+              )}
+              {state === 'danger' && (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+                  <path d="M6 6l12 12M18 6 6 18" strokeLinecap="round" />
+                </svg>
+              )}
             </span>
             <div className="min-w-0 flex-1">
               <p className="font-heading text-sm font-medium text-ink">{tripCopy[state].label}</p>

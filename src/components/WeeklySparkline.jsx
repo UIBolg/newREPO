@@ -17,7 +17,7 @@ export default function WeeklySparkline({ values }) {
                 style={{ height: `${heightPct}%` }}
               />
             </div>
-            <span className={`font-heading text-[10px] ${isToday ? 'font-semibold text-ink' : 'text-mist'}`}>{DAYS[i]}</span>
+            <span className={`font-heading text-xs ${isToday ? 'font-semibold text-ink' : 'text-mist'}`}>{DAYS[i]}</span>
           </div>
         )
       })}
