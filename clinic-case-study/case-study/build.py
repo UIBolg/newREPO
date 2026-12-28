@@ -1,163 +1,239 @@
-"""One source for the case study: writes index.html and ../phase-7-case-study.md, and the pictures."""
-import re, pathlib, html
+"""One source for the case study: writes index.html and ../phase-7-case-study.md.
+Pictures of the finished app are in img/app-*.webp. They are taken from the real React app."""
+import html, pathlib, re
 from PIL import Image
 H = pathlib.Path(__file__).parent; R = H.parent
-L = {'S1': 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5798732/', 'S3': 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6894458/', 'S8': 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9933067/', 'S24': 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12718563/', 'S25': 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11556521/', 'S26': 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11938453/'}
-CANVAS = 'https://claude.ai/artifact/8iYKpU5HnCSbBrn9yXEDLB'
+P = 'https://pmc.ncbi.nlm.nih.gov/articles/'
+L = {'S1': P + 'PMC5798732/', 'S2': P + 'PMC12041131/', 'S3': P + 'PMC6894458/', 'S5': 'https://formative.jmir.org/2025/1/e64936', 'S8': P + 'PMC9933067/', 'S11': 'https://tebbdesk.com/', 'S12': 'https://www.sijllat.com/', 'S19': 'https://clinicy.com.sa/ar/about', 'S24': P + 'PMC12718563/', 'S25': P + 'PMC11556521/', 'S26': P + 'PMC11938453/'}
 src = lambda s, t: f'[{t}]({L[s]})'
-D, W = 'design/screens/', 'wireframes/'
+F, A, N = '{Fact}', '{Assumption}', '{Needs testing}'
 TITLE = 'Fewer empty chairs tomorrow'
-SUB = 'How I designed Dawr, a clinic tool that helps the front desk save tomorrow’s visits before they are lost.'
+SUB = 'How I designed Dawr, a clinic app that shows the front desk which of tomorrow’s visits need a call, while there is still time to save them.'
+META = [('Type', 'Concept project with a working demo'), ('Main user', 'Receptionist in a private clinic with 1 to 5 doctors'), ('Market', 'Jordan first'), ('Languages', 'Arabic and English'), ('My role', 'Product and UI/UX design')]
 B = [
-('h', '30-second summary', 'summary'),
-('p', 'Patients miss visits. In small clinics, one receptionist has to remind them, answer them, move them and fill the empty times, while people stand at the desk.'),
-('p', 'I designed **Dawr** (دَور, “turn” in Arabic) for clinics of 1 to 5 doctors, starting with Jordan. It sends the reminders by itself and shows the receptionist only the few visits that need a person, with the reason.'),
-('ul', ['**What it is:** a concept project. No clinic uses it.', '**What I did:** research from published studies, product plan, wireframes, visual design, design system, in English and Arabic.', '**What I have not done yet:** test it with real receptionists. So this page has no results, only how I would measure them.']),
-('img', D + 'Main.png', 'The Today screen. The queue is on the left, and tomorrow’s five calls are on the right.', 'The receptionist’s first screen: who is here now, and which visits tomorrow need a call.'),
-('h', 'The empty chair nobody planned for', 'problem'),
-('p', 'I wanted to know if missed visits are a real problem here, and not only in American articles.'),
-('facts', [('45.1%', 'of appointments missed per patient on average', src('S1', 'University hospital, Jordan, 2014-15')), ('41.3%', 'after a new 15 JOD fee for coming without an appointment', src('S1', 'Same hospital, Jordan, 2014-15')), ('11.3%', 'of 1.09 million appointments missed', src('S3', 'Specialist hospital, Saudi Arabia, 2014'))]),
-('p', 'The fee helped only a little. That made me think the answer is not to punish patients.'),
-('p', 'One honest limit: these are big hospitals. I found no public numbers for small private clinics in Jordan, Saudi Arabia or the UAE.'),
-('h', 'My role', 'role'),
-('p', 'This is a solo concept project. I set the goal, the users, the market and the rules, and chose the main story. I approved the new focus and each phase up to the product plan.'),
-('p', 'I worked with an AI assistant. It searched and read the published studies, recommended options, and drew the screens and wrote the text from my brief. My strictest rule for it was simple: never invent an interview, a quote, a test or a number.'),
-('h', 'Learning without interviews', 'research'),
-('p', 'I decided to use public sources only, so there are no interviews in this project. The research covers hospital studies from Jordan and Saudi Arabia, a review of prediction tools, an evaluation of a pilot in England, and the websites of five competitors.'),
-('p', 'I did not make personas with invented names and quotes. I wrote what is known about each user, what I am guessing, and what nobody has told me yet.'),
-('p', 'Then the research changed the project. Arabic clinic software with WhatsApp reminders is already sold in Jordan, and it is cheap. “Manage your clinic” was not a new idea. So I moved the focus to one smaller job: **keep the schedule full**.'),
-('h', 'It is not only about forgetting', 'insights'),
-('p', '**Life gets in the way.** In a children’s dental study in Jordan, parents named illness (20.7%) and family duties (15.5%) more than forgetting (11.2%). ' + src('S25', 'Jordan, 2023-24') + '. A reminder alone does not help someone who cannot come. Moving the visit does.'),
-('p', '**Staff need to know whom to call.** In a pilot in England, staff were unsure which patients to call, and some callers could not rebook the visit themselves. ' + src('S24', 'England, 2025') + '.'),
-('p', '**Calling the right people works.** Phone calls to high-risk patients cut missed visits by about 39% across three trials. ' + src('S8', 'review of high-income countries, 2022') + '. Past missed visits were the best signal in the Saudi study. ' + src('S3', 'Saudi Arabia, 2014') + '.'),
-('p', '**Someone often wants the empty time.** At a large US provider, patients accepted an earlier time for 24.6% of waitlisted appointments. ' + src('S26', 'USA, 2023') + '.'),
-('p', 'So my main question became: **how might we show the few patients who need a call, and leave the rest alone?**'),
-('img', 'diagrams/flow-d-risk.png', 'Flow chart: from reminder to reply, to the call list, to the result of the call.', 'The main flow. Most patients never reach the call list.'),
-('h', 'Five choices, and what each one cost', 'decisions'),
-('h3', 'The queue leads, the calls stay visible'),
-('p', 'I drew two first screens. In A, the people at the desk come first. In B, the calls come first. I chose A, because a person standing in front of you cannot wait. The cost: on a busy morning, calls are easier to ignore.'),
-('pair', (W + 'Main.png', 'Wireframe A with the queue as the largest part', 'A: the queue leads (chosen)'), (W + 'Dashboard-B.png', 'Wireframe B with the call list as the largest part', 'B: the calls lead')),
+('h', '30-second summary', 'summary', 'Summary'),
+('p', '**The problem.** Patients miss visits. In a small clinic, the person at the front desk has to remind them, answer them, move them and fill the empty times, while other people stand at the desk.'),
+('p', '**The idea.** Dawr (دَور, “turn” in Arabic) sends the reminders. Then it shows the receptionist only the few visits that need a person, and says why.'),
+('p', '**Where it is now.** I researched it, planned it, designed it in two languages and turned it into a working demo. No clinic uses it, and no receptionist has tested it yet. So this page has no results, only how I would measure them.'),
+('img', 'app-today', 'The Today screen in English. Patients of today are in a list. At the side, a small grid shows tomorrow, and five visits need a call.', 'The first screen of the day: who is here now, and which visits tomorrow need a call.'),
+
+('h', 'A missed visit is more than an empty chair', 'problem', 'Problem'),
+('p', 'When a patient does not come, the doctor waits, and someone who wanted that time never got it. I wanted to know how often this happens near us.'),
+('facts', [('45.1%', 'of appointments missed per patient, on average', src('S1', 'University hospital, Jordan, 2014-15')), ('21%', 'of 1,712 appointments missed', src('S2', 'Hospital rehabilitation department, Saudi Arabia, 2023')), ('11.3%', 'of 1.09 million appointments missed', src('S3', 'Specialist hospital, Saudi Arabia, 2014'))]),
+('p', 'The hospital in Jordan also started a 15 JOD fee for coming without an appointment. Missed visits only went down to 41.3%. ' + src('S1', 'Jordan, 2014-15') + ' ' + F),
+('p', '**One honest limit.** These are hospitals, and the Jordan numbers are old. I found no public number for small private clinics in Jordan, Saudi Arabia or the UAE. That these clinics have the same problem is a guess. ' + A),
+
+('h', 'My role', 'role', 'My role'),
+('p', 'This is a solo concept project. I chose the problem, the users, the market and the rules. I approved the research and the plan, reviewed the design, and sent it back when it was not good enough.'),
+('p', 'I worked with an AI assistant. It read the studies, suggested options, drew the screens, built the demo and wrote the first version of this text. My strictest rule for it: never invent an interview, a quote, a test or a number.'),
+
+('h', 'My first idea already existed', 'research', 'Research'),
+('p', 'I used public sources only: studies, health reports and the websites of five competitors. I did no interviews. So I did not make personas with invented names and quotes. For each user I wrote what is known, what I am guessing, and what I still have to ask.'),
+('p', 'I started with “manage your clinic in Arabic, with WhatsApp reminders”. Then I looked at what clinics can already buy.'),
+('table', ['Product', 'Price', 'What its website shows'], [
+  [src('S11', 'TebbDesk, Jordan'), '20 JOD a month, up to 3 doctors', 'Arabic, calendar, billing. Staff tap to send each WhatsApp reminder.'],
+  [src('S12', 'Eyadati, Jordan'), '50 JOD a year', 'Arabic and English, files, billing, WhatsApp reminders.'],
+  [src('S19', 'Clinicy, Saudi Arabia'), 'Not found', 'Arabic and English, claims, billing. Says its reminders follow patient behavior.']]),
+('small', 'Read on company websites in December 2026. I did not use the products.'),
+('p', 'So reminders are not a new idea. What I did not clearly see on these websites is the work **after** the reminder: who did not answer, why the visit looks risky, and a quick way to move it. ' + A),
+('p', 'I made the project smaller. Not “manage the clinic”, but **keep tomorrow full**.'),
+
+('h', 'It is not only about forgetting', 'insights', 'Insights'),
+('h3', 'Life gets in the way'),
+('p', 'In a study of children’s dental visits in Jordan, parents named illness (20.7%) and family duties (15.5%) more often than forgetting (11.2%). ' + src('S25', 'Jordan, 2023-24') + ' ' + F),
+('so', 'A reminder does not help someone who cannot come. Moving the visit must be as easy as confirming it.'),
+('h3', 'Staff did not know whom to call'),
+('p', 'A pilot in England gave hospital staff a tool that predicts missed visits. Staff were often unsure whom to call and when, and some could not rebook the visit themselves. ' + src('S24', 'England, 2025') + ' ' + F),
+('so', 'Show a short list. Give each name a reason and a clear next step.'),
+('h3', 'Calling the right people helps'),
+('p', 'In three trials, calls to patients at high risk cut missed visits by about 39%. ' + src('S8', 'Review of high-income countries, 2022') + ' ' + F),
+('p', 'The best sign was simple: visits the patient missed before. Age, gender and nationality said very little. ' + src('S3', 'Saudi Arabia, 2014') + ' ' + F),
+('so', 'Use only visits and replies. Never use personal details.'),
+('h3', 'Someone may want the empty time'),
+('p', 'At a large provider in the USA, patients took an earlier time for 24.6% of the appointments on its waiting list. ' + src('S26', 'USA, 2023') + ' ' + F),
+('so', 'When a time opens, show who asked to come sooner.'),
+('ask', 'How might we show the few patients who need a call, and leave the rest alone?'),
+
+('h', 'Five choices, and what each one cost', 'decisions', 'Decisions'),
+('h3', 'The people at the desk come first'),
+('p', 'I compared two first screens. In A, today’s patients lead. In B, tomorrow’s calls lead. I chose A, because a person standing in front of you cannot wait.'),
+('cost', 'On a busy morning, the calls are easier to ignore. The usability test has a task for this.', N),
+('pair', ('wireframes-Main', 'Grey wireframe A. The list of today’s patients is the largest part.', 'A: today’s patients lead (chosen)'), ('wireframes-Dashboard-B', 'Grey wireframe B. The list of calls is the largest part.', 'B: the calls lead')),
 ('h3', 'A reason in words, not a score'),
-('p', 'The app never says “72% risk”. It says “Missed 2 of the last 4 visits”. The receptionist can check it, explain it, or remove the name. The cost: a simple rule will miss some patients that a trained model could find.'),
-('img', D + 'Needs-a-call.png', 'The Needs a call screen: five names, the reason for Lama Jaber, the phone number and five possible results.', 'The reason comes before the phone number.'),
+('p', 'The app never says “72% risk”. It says “Missed 2 of the last 4 visits”. The receptionist can check it, explain it, or take the name off the list.'),
+('cost', 'A simple rule can miss patients that a trained model would find.', A),
+('img', 'app-calls', 'The Needs a call screen. Five names are on the left. Lama Jaber is open, with the reason, her phone number and five possible results of the call.', 'The reason comes before the phone number.'),
 ('h3', 'The app suggests, a person decides'),
-('p', 'Dawr never cancels, moves or gives away a visit alone. The cost is a few more taps every day. I accept it, because a wrong automatic change can cost a patient their visit.'),
-('h3', 'Moving a visit is as easy as confirming it'),
-('p', 'During the call, the receptionist sees three near times and one button. The old time is kept until the new one is saved.'),
-('img', D + 'Calendar.png', 'The calendar with three doctors side by side and a panel to move Rami’s visit.', 'Moving a visit without leaving the calendar.'),
+('p', 'Dawr never cancels a visit, moves it or gives the time to someone else alone. After a change, a message offers Undo.'),
+('cost', 'A few more taps every day. I accept that, because one wrong automatic change can cost a patient their visit.', ''),
+('h3', 'Move the visit during the call'),
+('p', 'The three nearest free times are ready next to the calendar. The old time is kept until the new one is saved.'),
+('cost', 'Only three times are offered first. For another one, the receptionist taps the calendar.', ''),
+('img', 'app-move', 'The calendar with three doctors side by side. Rami Hamdan’s visit is selected and three new times are offered.', 'Rami wants another time. The receptionist does not need to leave the calendar.'),
 ('h3', 'The front desk does not see medical notes'),
-('p', 'Names, phone numbers and times are enough to do the job. The cost: sometimes the receptionist has to ask the doctor.'),
-('pair', (D + 'Patient.png', 'The patient profile for the receptionist, with medical information locked', 'What the receptionist sees'), (D + 'Patient-doctor.png', 'The patient profile for the doctor, with medical notes', 'What the doctor sees')),
-('h', 'What changed on the way', 'iterations'),
-('p', 'These changes came from research and from checking the screens, not from user tests.'),
-('ul', ['**The focus.** From “manage the clinic” to “keep the schedule full”, after I saw what competitors already sell.', '**The week view.** Three doctors in one week was too crowded to read. It became “Free times”: only the times you can book.', '**One word, two meanings.** “Arrived” was a button and also a status. The button is now “Check in”.', '**A button that answered for you.** On the call screen, “Confirmed” looked already chosen. Now all results look the same until you pick one.']),
-('pair', (W + 'Calendar-B.png', 'Grey wireframe of the free times view', 'Free times, wireframe'), (D + 'Free-times.png', 'Final design of the free times view', 'Free times, final')),
-('h', 'A clinic that does not look like a hospital', 'visual'),
-('p', 'I compared three directions. Green was friendly, but green already means “confirmed”. Black and red was very clear, but red in a clinic feels like an emergency.'),
-('p', 'I went with a deep aubergine. It says nothing medical and nothing urgent, so the other colors can keep their jobs: green for confirmed, amber for “needs a person”, red only for errors, cancelling and allergies. A missed visit is amber, not red. We do not know why the person did not come.'),
-('trio', (D + 'Direction-1.png', 'Direction 1, Warm desk, aubergine and amber', 'Warm desk (chosen)'), (D + 'Direction-2.png', 'Direction 2, Pine and apricot, green', 'Pine and apricot'), (D + 'Direction-3.png', 'Direction 3, Appointment book, black and red', 'Appointment book')),
-('p', 'The small grid became the sign of the product. One row is one doctor, one box is one visit. You see tomorrow in a second: full, at risk, or free.'),
-('img', D + 'System-2.png', 'Icons, buttons, inputs, status tags, calendar items and the tomorrow grid.', 'The parts every screen is built from.'),
-('h', 'The final design, in two directions', 'final'),
-('p', 'Arabic is not a translation at the end. The whole layout turns: the menu, the calendar, the arrows. Phone numbers and times still read left to right.'),
-('pair', (D + 'Main.png', 'Today screen in English', 'English'), (D + 'Main-ar.png', 'Today screen in Arabic, right to left', 'Arabic')),
-('p', 'I also designed the moments when things do not go as planned: nothing to do, loading, no internet, and a change you can undo.'),
-('pair', (D + 'Needs-a-call-moved.png', 'Success message with undo after a visit was moved', 'Success, with undo'), (D + 'Needs-a-call-error.png', 'Error message with a try again button', 'No internet')),
-('p', 'The owner gets one page of numbers, including a hard one: who was on the call list and was never contacted. All numbers in this picture are sample data.'),
-('img', D + 'Reports.png', 'Owner report with sample data for December 2026.', 'Sample data for the design. Not real results.'),
-('img', D + 'Website.png', 'The marketing website with the tomorrow grid at the top.', 'The marketing website. No invented customers, numbers or quotes.'),
-('h', 'How I would know it works', 'results'),
-('p', 'There are no results yet. I have a test ready: five people who work at a clinic front desk, five tasks, about 30 minutes each, in Arabic. The rules for what to change are already written, so I cannot bend them later.'),
-('p', 'In a real clinic I would measure four weeks before and four weeks after:'),
-('table', ['Measure', 'What I hope to see'], [['Missed visits ÷ booked visits', 'Goes down'], ['Visits changed in time ÷ booked visits', 'Goes up. This is good news.'], ['Free times filled again ÷ free times', 'Goes up'], ['Patients contacted ÷ patients on the call list', 'Close to all'], ['Time spent on reminders', 'Does not go up']]),
+('p', 'Names, phone numbers and times are enough to do this job. Messages to patients never say why they are coming.'),
+('cost', 'Sometimes the receptionist will have to ask the doctor.', ''),
+('pair', ('app-patient-desk', 'Lama Jaber’s profile for the receptionist. Medical information is locked.', 'What the receptionist sees'), ('app-patient-doctor', 'Lama Jaber’s profile for the doctor, with an allergy and a medical note.', 'What the doctor sees')),
+
+('h', 'Three looks to get it right', 'iterations', 'Changes'),
+('p', 'The work under the screens stayed the same. The look changed twice, because I was not happy with it. These changes come from my own review, not from user tests.'),
+('h3', '1. Purple and careful'),
+('p', 'The first design was clear, and every step worked. But it looked like any office tool: white boxes, thin borders, no idea behind it.'),
+('img', 'design-screens-Main', 'The first Today screen, in dark purple with amber labels and bordered cards.', 'First look'),
+('h3', '2. Tiles from old Amman houses'),
+('p', 'Then the design went the other way. Every visit became a patterned floor tile, and a loose yellow tile meant “call this patient”. It had a strong character. But this is a tool for a busy desk, and I wanted it minimal.'),
+('pair', ('app-tile-website', 'The tile version of the website: pink, with a large patterned floor and tilted yellow tiles.', 'Second look, website'), ('app-tile-today', 'The tile version of the Today screen, with a pattern for each doctor.', 'Second look, Today screen')),
+('h3', '3. Navy, one blue, and space'),
+('p', 'I kept the best part of the tiles: one square is one visit. I removed the patterns, the pink and the yellow.'),
+('p', 'My first brief said “avoid the generic blue medical look”, and I still ended up with blue. The difference is that strong blue has one job here. It means “this needs you”.'),
+('img', 'app-website', 'The website in navy. A grid of squares shows tomorrow, and five bright squares need a call.', 'Final look. In the demo, a bright square turns quiet when its call is done.'),
+('h3', 'Smaller changes'),
+('ul', ['**The week view became “Free times”.** A full week of three doctors was too crowded to read.', '**“Arrived” became “Check in”.** The same word was a button and a status.', '**Sign-up went from three steps to two.** It asks only what the app needs to start.']),
+('pair', ('wireframes-Calendar-B', 'Grey wireframe of the free times view.', 'Free times, wireframe'), ('app-free', 'The final free times view: only the times you can book, for five working days.', 'Free times, final')),
+
+('h', 'One square is one visit', 'design', 'Final design'),
+('p', 'One row is one doctor. A pale square is ready, a strong blue square needs a call, and an outline is a free time. Each screen that uses the grid also says it in words, so color is never the only sign.'),
+('key',),
+('h3', 'Arabic is a real layout'),
+('p', 'The whole screen turns: the menu, the calendar, the arrows. Phone numbers still read from left to right.'),
+('img', 'app-today-ar', 'The Today screen in Arabic. The menu is on the right and the whole layout is mirrored.', 'The same screen in Arabic'),
+('phones', [('app-phone-calls', 'The call list in Arabic on a phone.', 'Calls'), ('app-phone-calendar', 'The calendar in Arabic on a phone.', 'Calendar'), ('app-phone-today', 'The Today screen in Arabic on a phone.', 'Today')]),
+('h3', 'Good news and mistakes'),
+('p', 'After a call, a short message says what happened, with Undo. When there is nobody left to call, the screen offers the next useful thing: fill the free times.'),
+('pair', ('app-undo', 'After a call, a message says Lama J. is confirmed, with an Undo button.', 'Done, with Undo'), ('app-empty', 'The call list is empty. The screen says no calls are needed and offers to fill the free times.', 'Nobody left to call')),
+('h3', 'One page for the owner'),
+('p', 'The report also shows a number nobody likes: how many patients were on the call list and were never contacted.'),
+('img', 'app-reports', 'The report for the clinic owner, with missed visits shown as squares for each week.', 'Sample data for the design. These are not real results.'),
+('p', '**What I checked.** The main steps work in the demo. Nothing is cut off at four screen sizes in both languages, and an automatic accessibility check found no problems.'),
+('p', '**What I did not check.** A real phone, a person who uses a screen reader, and a native Arabic reader’s opinion of the text.'),
+
+('h', 'How I would know it works', 'measure', 'Measuring'),
+('p', 'There are no results yet. ' + N + ' The usability test is ready: five people who work at a clinic front desk, five tasks, about 30 minutes each, in Arabic. The rules for what to change are written before the test, so I cannot bend them later.'),
+('p', 'In a real clinic, I would then compare four weeks before with four weeks after:'),
+('table', ['What I would measure', 'What I hope to see'], [['Missed visits, out of all booked visits', 'Goes down'], ['Visits changed in time, out of all booked visits', 'Goes up. This is good news.'], ['Free times that were filled again', 'Goes up'], ['Patients on the call list who were contacted', 'Close to all'], ['Time spent on reminders', 'Does not go up']]),
 ('p', 'I set no target like “30% fewer missed visits”. I have no starting number for a small clinic, so any target would be a guess.'),
-('h', 'What I take with me', 'reflection'),
-('p', 'The biggest lesson was that the first idea already existed. Finding that out early made the project smaller and clearer.'),
-('p', 'The weak point is clear too. No receptionist in Jordan has told me that I am right. Maybe calls are not their biggest problem. Maybe five names is too many on a Sunday morning.'),
+
+('h', 'What I take with me', 'reflection', 'Reflection'),
+('p', '**Finding out early that my idea existed was a gift.** It made the project smaller and clearer.'),
+('p', '**A design can work and still not be good.** The first version did its job, and I still sent it back. The bold version taught me what to keep.'),
+('p', '**The weak point is clear.** No receptionist in Jordan has told me that I am right. Maybe most of their patients just walk in. Maybe five calls is too many for a Sunday morning. ' + N),
 ('p', 'So my next step is not another screen. It is a chair next to a front desk, and a morning of watching.'),
 ]
-def pic(p, w=1600):
-    o = p.replace('/', '-').rsplit('.', 1)[0] + '.webp'; im = Image.open(R / p).convert('RGB')
-    if im.width > w: im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
-    im.save(H / 'img' / o, quality=82, method=6); return 'img/' + o, im.size
-def inl(s): 
-    s = html.escape(s, quote=False); s = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', s)
-    return re.sub(r'\[(.+?)\]\((.+?)\)', r'<a href="\2">\1</a>', s)
-n = 0
-def fig(f, alt, cap, w=1600):
-    global n; n += 1
-    s, (a, b) = pic(f, w)
-    return f'<figure><a href="{s}"><img src="{s}" alt="{html.escape(alt)}" width="{a}" height="{b}"{"" if n == 1 else " loading=lazy"}></a><figcaption>{inl(cap)}</figcaption></figure>'
-out, md, use, cur = [], [], [], ''
+esc = lambda s: html.escape(s, quote=False)
+def rich(s):
+    s = esc(s)
+    s = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', s)
+    s = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', r'<a href="\2">\1</a>', s)
+    return re.sub(r'\{(Fact|Assumption|Needs testing)\}', lambda m: f'<span class="tag {m[1][0].lower()}">{m[1]}</span>', s)
+mdt = lambda s: re.sub(r'\{(Fact|Assumption|Needs testing)\}', lambda m: f'`{m[1].upper()}`', s)
+used, first = [], [True]
+def fig(n, alt, cap):
+    w, h = Image.open(H / f'img/{n}.webp').size; used.append((SEC[0], n, cap)); lazy = '' if first[0] else ' loading="lazy"'; first[0] = False
+    return f'<figure><a href="img/{n}.webp"><img src="img/{n}.webp" width="{w}" height="{h}" alt="{esc(alt)}"{lazy}></a><figcaption>{esc(cap)}</figcaption></figure>'
+pic = lambda n, alt, cap: f'![{alt}](case-study/img/{n}.webp)\n*{cap}*'
+def table(heads, rows): return '<div class="scroll"><table><thead><tr>' + ''.join(f'<th scope="col">{esc(h)}</th>' for h in heads) + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(f'<{"th scope=row" if i == 0 else "td"}>{rich(c)}</{"th" if i == 0 else "td"}>' for i, c in enumerate(r)) + '</tr>' for r in rows) + '</tbody></table></div>'
+KEY = [('', 'Ready'), ('c', 'Needs a call'), ('f', 'Free time')]
+out, md, nav, SEC = [], [], [], ['']; opened = False
+def text(x, left=''):
+    """Text goes in the right column. The title of the part stands in the left one."""
+    global opened
+    if left or not opened: out.append(f'<div class="split"><div>{left}</div><div class="text">'); opened = True
+    out.append(x)
+def close():
+    global opened
+    if opened: out.append('</div></div>'); opened = False
 for b in B:
     k = b[0]
-    if k == 'h': cur = b[1]; out.append(('</section>' if out else '') + f'<section id="{b[2]}"><h2>{b[1]}</h2>'); md.append('## ' + b[1])
-    elif k == 'h3': out.append(f'<h3>{b[1]}</h3>'); md.append('### ' + b[1])
-    elif k == 'p': out.append(f'<p>{inl(b[1])}</p>'); md.append(b[1])
-    elif k == 'ul': out.append('<ul>' + ''.join(f'<li>{inl(x)}</li>' for x in b[1]) + '</ul>'); md.append('\n'.join('- ' + x for x in b[1]))
-    elif k == 'facts': out.append('<dl class="facts">' + ''.join(f'<div><dt>{a}</dt><dd>{inl(c)}<br>{inl(d)}</dd></div>' for a, c, d in b[1]) + '</dl>'); md.append('\n'.join(f'- **{a}** {c}. {d}' for a, c, d in b[1]))
-    elif k == 'table': out.append('<table><thead><tr>' + ''.join(f'<th scope="col">{x}</th>' for x in b[1]) + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(f'<td>{x}</td>' for x in r) + '</tr>' for r in b[2]) + '</tbody></table>'); md.append('\n'.join(['| ' + ' | '.join(b[1]) + ' |', '|---' * len(b[1]) + '|'] + ['| ' + ' | '.join(r) + ' |' for r in b[2]]))
-    else:
-        fs = [b[1:]] if k == 'img' else b[1:]
-        out.append((f'<div class="{k}">' if k != 'img' else '') + ''.join(fig(*f, 1600 if k == 'img' else 1200) for f in fs) + ('</div>' if k != 'img' else ''))
-        md += [f'![{f[1]}]({f[0]})\n*{f[2]}*' for f in fs]; use += [(cur, f[0], f[2]) for f in fs]
-out.append('</section>')
-day = ['f' if c == '.' else c for c in 'xaxx.xaxx' 'xxaxx.xxa' '.xxxaxxxx']
-grid = ''.join(f'<i class="{c}"></i>' for c in day)
-nav = ''.join(f'<a href="#{b[2]}">{t}</a>' for b in B if b[0] == 'h' for t in [{'summary': 'Summary', 'problem': 'Problem', 'decisions': 'Decisions', 'final': 'Final design', 'results': 'Results', 'reflection': 'Reflection'}.get(b[2])] if t)
+    if k == 'h':
+        close(); out.append('</section>' if nav else ''); SEC[0] = b[1]; nav.append((b[2], b[3]))
+        out.append(f'<section id="{b[2]}">'); text('', f'<h2>{esc(b[1])}</h2>'); md.append('## ' + b[1])
+    elif k == 'h3': close(); text('', f'<h3>{esc(b[1])}</h3>'); md.append('### ' + b[1])
+    elif k == 'p': text(f'<p>{rich(b[1])}</p>'); md.append(mdt(b[1]))
+    elif k == 'small': text(f'<p class="small">{rich(b[1])}</p>'); md.append(f'*{b[1]}*')
+    elif k == 'so': text(f'<p class="so"><strong>For the design:</strong> {rich(b[1])}</p>'); md.append('**For the design:** ' + b[1])
+    elif k == 'cost': text(f'<p class="so"><strong>The cost:</strong> {rich(b[1] + " " + b[2])}</p>'); md.append(mdt(('**The cost:** ' + b[1] + ' ' + b[2]).strip()))
+    elif k == 'ask': close(); out.append(f'<p class="ask">{esc(b[1])}</p>'); md.append('> **' + b[1] + '**')
+    elif k == 'ul': text('<ul>' + ''.join(f'<li>{rich(x)}</li>' for x in b[1]) + '</ul>'); md.append('\n'.join('- ' + x for x in b[1]))
+    elif k == 'table': text(table(b[1], b[2])); md.append('| ' + ' | '.join(b[1]) + ' |\n|' + '---|' * len(b[1]) + '\n' + '\n'.join('| ' + ' | '.join(r) + ' |' for r in b[2]))
+    elif k == 'key': text('<ul class="key">' + ''.join(f'<li><i class="sq {c}"></i>{n}</li>' for c, n in KEY) + '</ul>')
+    elif k == 'facts': close(); out.append('<dl class="facts">' + ''.join(f'<div><dt>{n}</dt><dd>{esc(t)}<br>{rich(s)} {rich(F)}</dd></div>' for n, t, s in b[1]) + '</dl>'); md.append('\n'.join(f'- **{n}** {t}. {s} `FACT`' for n, t, s in b[1]))
+    elif k == 'img': close(); out.append(fig(*b[1:])); md.append(pic(*b[1:]))
+    elif k == 'pair': close(); out.append('<div class="pair">' + ''.join(fig(*x) for x in b[1:]) + '</div>'); md += [pic(*x) for x in b[1:]]
+    elif k == 'phones': close(); out.append('<div class="phones">' + ''.join(fig(*x) for x in b[1]) + '</div>'); md += [pic(*x) for x in b[1]]
+close(); out.append('</section>')
+CALLS = {(0, 1): ('Rami H., 9:30', 'Wants to change the time.'), (0, 6): ('Aya B., 12:00', 'The message was not delivered.'), (1, 2): ('Lama J., 10:00', 'Missed 2 of the last 4 visits. No reply to 2 messages.'), (1, 8): ('Zaid W., 13:00', 'No reply to 2 messages. New here, not enough history.'), (2, 4): ('Fadi N., 11:00', 'No reply to 2 messages.')}
+FREE = {(0, 4), (1, 5), (2, 0)}
+grid = ''.join(f'<button type="button" class="sq c" aria-pressed="{"true" if (r, c) == (1, 2) else "false"}" data-who="{CALLS[r, c][0]}" data-why="{CALLS[r, c][1]}" aria-label="{CALLS[r, c][0]}"><span>{CALLS[r, c][0].split(", ")[1]}</span></button>' if (r, c) in CALLS else f'<i class="sq {"f" if (r, c) in FREE else ""}"></i>' for r in range(3) for c in range(9))
 page = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>{TITLE}</title>
-<meta name="claude:search" content="UX case study of Dawr, a concept clinic app for small clinics in Jordan, in Arabic and English. The reader scrolls through the problem, research, decisions, three visual directions, final screens and how success would be measured. Aubergine cover with a grid of tomorrow's visits. Also: portfolio page, product design story, no-show reduction.">
+<meta name="claude:search" content="UX case study of Dawr, a concept clinic app for small private clinics in Jordan, in Arabic and English. Covers the problem of missed appointments, research from public sources, design decisions and their costs, three visual versions, the final navy design, and how success would be measured. No user results are claimed.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600&amp;family=IBM+Plex+Sans+Arabic:wght@400;600&amp;display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500&amp;display=swap">
 <style>
-:root{{color-scheme:light dark;--bg:light-dark(#fff,#1b1218);--ink:light-dark(#241a21,#f5edf2);--mid:light-dark(#62555d,#c3b4bd);--line:light-dark(#ddd5da,#4a3a44);--soft:light-dark(#f3e7ee,#2c1d27);--link:light-dark(#5a1f46,#f0bfdb)}}
-:root[data-theme=light]{{color-scheme:light}}:root[data-theme=dark]{{color-scheme:dark}}
-*{{box-sizing:border-box;min-width:0}}
-html{{scroll-padding-top:72px}}
-body{{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 'IBM Plex Sans Arabic',Arial,sans-serif;overflow-x:clip}}
-h1,h2,h3,dt{{font-family:Alexandria,Arial,sans-serif;font-weight:600;text-wrap:balance}}
-header{{background:#5a1f46;color:#fff;padding:64px 24px 72px}}
-header>div{{max-width:1120px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:48px;align-items:center}}
-h1{{font-size:clamp(36px,5.4vw,52px);line-height:1.2;margin:0 0 20px}}
-header p{{margin:0 0 16px;font-size:19px;max-width:32em}}header .note{{font-size:16px;margin:0}}
-.day{{background:#fff;color:#241a21;border-radius:16px;padding:24px}}
-.day b{{display:block;font:600 18px/1.5 Alexandria,Arial,sans-serif;margin-bottom:16px}}
+/* The same look as the app: navy, one blue, white, space. Type sizes: 14, 18, 24, 40, 56. */
+:root{{color-scheme:light;--ink:#0b1f44;--deep:#1b3566;--call:#1f4fd8;--sky:#9dc1ff;--soft:#dce6f6;--tint:#f3f6fb;--mid:#55627a;--control:#7d8aa3;--line:#e1e7f0}}
+*{{box-sizing:border-box}}html{{scroll-behavior:smooth;scroll-padding-top:64px}}
+body{{margin:0;background:#fff;color:var(--ink);font:18px/30px 'IBM Plex Sans Arabic',Arial,sans-serif;overflow-x:clip}}
+h1,h2,h3,p,ul,dl,dd,figure{{margin:0;padding:0}}ul{{list-style:none}}strong,h1,h2,h3,th{{font-weight:500}}h1,h2,h3{{text-wrap:balance}}
+a{{color:var(--call);text-underline-offset:3px}}a:hover{{color:var(--ink)}}:focus-visible{{outline:3px solid var(--call);outline-offset:3px;border-radius:4px}}
+.wrap{{max-width:1200px;margin:auto;padding-inline:40px}}
+.cover{{background:var(--ink);color:#fff;padding-block:72px}}.cover :focus-visible{{outline-color:#fff}}
+.cover h1{{font-size:56px;line-height:64px;letter-spacing:-.03em;max-width:14em}}.lead{{font-size:24px;line-height:36px;max-width:33em;margin-top:24px;color:var(--soft)}}
+.live{{margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:40px;align-items:end}}
 .grid{{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}}
-.grid i{{height:52px;border-radius:7px;background:#5a1f46}}.grid .a{{background:#f2b34c;border:1px solid #7a4a00}}.grid .f{{background:#fff;border:1px dashed #8a7b84}}
-.day p{{margin:16px 0 0;font-size:15px}}
-nav{{position:sticky;top:0;z-index:1;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto}}
-nav div{{max-width:1168px;margin:auto;padding:0 12px;display:flex}}
-nav a{{flex:none;display:flex;align-items:center;min-height:48px;padding:0 12px;text-decoration:none;font-size:16px;color:var(--ink)}}
-nav a:hover{{background:var(--soft)}}
-a{{color:var(--link)}}:focus-visible{{outline:3px solid var(--link);outline-offset:-3px}}
-main{{max-width:1168px;margin:auto;padding:0 24px 72px}}
-section{{padding-top:72px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}}
-h2{{font-size:clamp(26px,3.6vw,34px);line-height:1.35;margin:0}}h3{{font-size:20px;line-height:1.5;margin:24px 0 0}}
-section>p,section>ul,section>table{{max-width:680px;width:100%;margin:0}}
-ul{{padding-inline-start:22px}}li+li{{margin-top:8px}}
-figure{{margin:12px 0}}figure a{{display:block}}img{{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff}}
-figcaption{{margin-top:8px;font-size:15px;line-height:1.5;color:var(--mid)}}
-.pair,.trio{{display:grid;gap:8px 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start}}.trio{{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}}
-.facts{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;margin:8px 0;padding:24px;background:var(--soft);border-radius:12px}}
-dt{{font-size:38px;line-height:1.3}}dd{{margin:0;font-size:16px;line-height:1.55}}
-table{{border-collapse:collapse}}th,td{{text-align:start;padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}}th{{font-weight:600;color:var(--mid);font-size:15px}}
-footer{{border-top:1px solid var(--line);margin-top:72px;padding-top:24px;font-size:15px;color:var(--mid)}}
+.sq{{display:block;aspect-ratio:1.5;border:0;border-radius:4px;padding:6px 8px;background:var(--deep);color:var(--ink);font:500 14px/20px inherit;font-family:inherit;font-size:14px;text-align:start}}
+.sq.f{{background:none;box-shadow:inset 0 0 0 1px #35507f}}.sq.c{{background:var(--sky);cursor:pointer;display:flex;align-items:flex-end}}.sq.c:hover{{background:#fff}}.sq[aria-pressed=true]{{outline:2px solid #fff;outline-offset:2px}}
+.who{{min-height:150px;display:flex;flex-direction:column;justify-content:flex-end}}.who b{{font-weight:500;font-size:24px;line-height:32px}}.who span{{font-size:14px;line-height:20px;color:var(--sky)}}
+.meta{{margin-top:56px;display:grid;grid-template-columns:repeat(5,1fr);gap:24px 32px}}.meta dt{{font-size:14px;line-height:20px;color:var(--sky)}}.meta dd{{font-size:14px;line-height:22px;margin-top:4px}}
+nav{{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--line)}}nav div{{display:flex;overflow-x:auto;gap:24px}}nav a{{flex:none;min-height:48px;min-width:44px;display:flex;align-items:center;font-size:14px;color:var(--mid);text-decoration:none}}nav a:hover{{color:var(--ink);text-decoration:underline}}nav a:focus-visible{{outline-offset:-3px}}
+section{{padding-block:96px;display:grid;grid-template-columns:minmax(0,1fr);gap:48px}}section+section{{border-top:1px solid var(--line)}}
+.split{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 48px}}.text{{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;max-width:680px;align-content:start}}
+h2{{font-size:40px;line-height:48px;letter-spacing:-.02em}}h3{{font-size:24px;line-height:32px}}.small,figcaption{{font-size:14px;line-height:20px;color:var(--mid)}}
+figure a{{display:block}}img{{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 0 0 1px var(--line)}}figcaption{{margin-top:12px}}
+.pair{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}}.phones{{display:grid;grid-template-columns:repeat(3,minmax(0,260px));justify-content:center;gap:48px;padding:48px 24px;background:var(--tint);border-radius:6px}}.phones img{{border-radius:20px}}.phones figcaption{{text-align:center}}
+.facts{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}}.facts dt{{font-size:56px;line-height:64px;letter-spacing:-.03em}}.facts dd{{margin-top:8px;line-height:28px}}
+.tag{{display:inline-block;padding:0 8px;border-radius:4px;font-size:14px;line-height:22px;white-space:nowrap;background:var(--soft)}}.tag.a{{background:none;box-shadow:inset 0 0 0 1px var(--control)}}.tag.n{{background:var(--call);color:#fff}}
+.so{{padding-top:16px;border-top:1px solid var(--line)}}.ask{{font-size:40px;line-height:52px;letter-spacing:-.02em;font-weight:500;max-width:20em;text-wrap:balance}}
+.text li+li{{margin-top:12px}}.text .key{{display:flex;flex-wrap:wrap;gap:12px 32px}}.text .key li{{margin:0;display:flex;align-items:center;gap:12px}}.key .sq{{width:32px;height:32px;aspect-ratio:auto;padding:0;background:var(--soft);cursor:auto}}.key .c{{background:var(--call)!important}}.key .f{{background:none;box-shadow:inset 0 0 0 1px var(--control)}}
+table{{width:100%;border-collapse:collapse;line-height:26px}}th,td{{text-align:start;vertical-align:top;padding:12px 16px 12px 0;border-top:1px solid var(--line)}}thead th{{border:0;font-size:14px;line-height:20px;color:var(--mid)}}
+.labels{{display:flex;flex-wrap:wrap;gap:8px 32px;padding-block:24px;font-size:14px;line-height:22px;color:var(--mid)}}
+footer{{border-top:1px solid var(--line);padding-block:32px 72px;font-size:14px;line-height:22px;color:var(--mid)}}footer p{{max-width:680px}}
+@media (max-width:860px){{.wrap{{padding-inline:20px}}.cover{{padding-block:48px}}.cover h1{{font-size:40px;line-height:46px}}.lead{{font-size:18px;line-height:28px}}.live{{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:40px}}.who{{min-height:110px;justify-content:flex-start}}.meta{{grid-template-columns:repeat(2,minmax(0,1fr))}}section{{padding-block:64px;gap:32px}}.split,.pair,.facts{{grid-template-columns:minmax(0,1fr)}}h2,.ask{{font-size:32px;line-height:40px}}}}
+@media (max-width:640px){{.grid{{gap:4px}}.cover .sq{{aspect-ratio:auto;height:44px;padding:0}}.cover .sq span{{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}.phones{{grid-template-columns:minmax(0,260px);gap:32px}}
+table,tbody,tr,td,tbody th{{display:block}}thead{{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}tr{{padding-block:12px;border-top:1px solid var(--line)}}td,tbody th{{border:0;padding:0}}}}
+@media (prefers-reduced-motion:reduce){{html{{scroll-behavior:auto}}}}
 </style></head><body>
-<header><div><div><h1>{TITLE}</h1><p>{SUB}</p><p class="note">Concept project. The clinic and all patients are made up.</p></div>
-<div class="day"><b>Tomorrow, three doctors</b><div class="grid" role="img" aria-label="24 visits: 19 confirmed, 5 need a call. 3 times are free.">{grid}</div><p>19 visits are confirmed. The five amber ones need a call. Three times are still free.</p></div></div></header>
-<nav aria-label="Sections"><div>{nav}</div></nav>
-<main>{chr(10).join(out)}
-<footer>Dawr is a working name. Research notes are from published sources, and each number links to its source. No users were interviewed or tested.</footer></main>
+<header class="cover"><div class="wrap"><h1>{TITLE}</h1><p class="lead">{SUB}</p>
+<div class="live"><div class="grid" role="group" aria-label="Tomorrow for three doctors: 19 visits ready, 5 need a call, 3 free times. Choose a bright square to see why.">{grid}</div><div class="who" aria-live="polite"><span>Tomorrow. Tap a bright square to see why.</span><b>Lama J., 10:00</b><p>Missed 2 of the last 4 visits. No reply to 2 messages.</p></div></div>
+<dl class="meta">{''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in META)}</dl></div></header>
+<nav aria-label="Sections"><div class="wrap">{''.join(f'<a href="#{i}">{n}</a>' for i, n in nav)}</div></nav>
+<main class="wrap"><div class="labels"><span>{rich(F)} has a source</span><span>{rich(A)} is my guess</span><span>{rich(N)} is still open</span><span>The clinic and all patients are made up.</span></div>
+{chr(10).join(out)}
+<footer><p>Dates next to numbers are the years of the data, or the year of a review or report. Every number links to its source. No users were interviewed or tested. Dawr is a working name.</p></footer></main>
+<script>const w=document.querySelector('.who');document.querySelector('.grid').addEventListener('click',e=>{{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.grid button').forEach(x=>x.setAttribute('aria-pressed',x===b));w.querySelector('b').textContent=b.dataset.who;w.querySelector('p').textContent=b.dataset.why}})</script>
 </body></html>'''
 (H / 'index.html').write_text(page)
+for f in (H / 'img').glob('*.webp'):
+    if f.stem not in {n for _, n, _ in used}: f.unlink()
 head = f'''# {TITLE}
 
 **{SUB}**
 
-Concept project. The clinic and all patients are made up. The dates next to the numbers show when the data was collected, or the year of the review or report.
+{chr(10).join(f'- **{a}:** {b}' for a, b in META)}
 
-**Cover image:** the tomorrow grid from the page (or [Website.png](design/screens/Website.png)).
+Labels: `FACT` has a source, `ASSUMPTION` is a guess, `NEEDS TESTING` is still open. The clinic and all patients are made up. Dates next to numbers are the years of the data, or the year of a review or report.
+
+**Cover image:** the live grid of tomorrow’s visits on the page, or [app-website.webp](case-study/img/app-website.webp).
+
 '''
-tail = '## Which picture goes where\n\n| Section | Picture | Shows |\n|---|---|---|\n' + '\n'.join(f'| {a} | [{b.rsplit("/", 1)[1]}]({b}) | {c} |' for a, b, c in use) + '\n\n## Please check before you use it\n\n- **My role:** I wrote it from what happened in this project, including the AI assistant. Change it if your real work was different.\n- **Decisions:** in Phases 5 and 6 I recommended the options and continued with them when you said to finish. Make sure you agree with each reason, because people will ask you about them.\n- **Reflection:** these are suggested thoughts, written for you. Put them in your own words.\n- **Results:** fill this in only after the real test.\n- **Name:** Dawr is a working name. I did not check trademarks.\n'
-(R / 'phase-7-case-study.md').write_text(head + '\n' + '\n\n'.join(md) + '\n\n---\n\n' + tail)
+tail = '## Which picture goes where\n\n| Section | Picture | Shows |\n|---|---|---|\n' + '\n'.join(f'| {a} | [{n}](case-study/img/{n}.webp) | {c} |' for a, n, c in used) + '''
+
+## Please check before you use it
+
+- **My role:** written from what happened in this project, including the AI assistant. Change it if it is not right.
+- **Three looks:** you said the first look had no sense of art, then asked for navy and minimal. The longer reasons are my words. Make them yours.
+- **Decisions and reflection:** I suggested these reasons and thoughts. People will ask you about them, so make sure you agree.
+- **Results:** fill this in only after the real test.
+- **Name:** Dawr is a working name. I did not check trademarks.
+'''
+(R / 'phase-7-case-study.md').write_text(head + '\n\n'.join(md) + '\n\n---\n\n' + tail)

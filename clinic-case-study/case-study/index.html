@@ -1,111 +1,219 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Fewer empty chairs tomorrow</title>
-<meta name="claude:search" content="UX case study of Dawr, a concept clinic app for small clinics in Jordan, in Arabic and English. The reader scrolls through the problem, research, decisions, three visual directions, final screens and how success would be measured. Aubergine cover with a grid of tomorrow's visits. Also: portfolio page, product design story, no-show reduction.">
+<meta name="claude:search" content="UX case study of Dawr, a concept clinic app for small private clinics in Jordan, in Arabic and English. Covers the problem of missed appointments, research from public sources, design decisions and their costs, three visual versions, the final navy design, and how success would be measured. No user results are claimed.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600&amp;family=IBM+Plex+Sans+Arabic:wght@400;600&amp;display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500&amp;display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1218);--ink:light-dark(#241a21,#f5edf2);--mid:light-dark(#62555d,#c3b4bd);--line:light-dark(#ddd5da,#4a3a44);--soft:light-dark(#f3e7ee,#2c1d27);--link:light-dark(#5a1f46,#f0bfdb)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 'IBM Plex Sans Arabic',Arial,sans-serif;overflow-x:clip}
-h1,h2,h3,dt{font-family:Alexandria,Arial,sans-serif;font-weight:600;text-wrap:balance}
-header{background:#5a1f46;color:#fff;padding:64px 24px 72px}
-header>div{max-width:1120px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:48px;align-items:center}
-h1{font-size:clamp(36px,5.4vw,52px);line-height:1.2;margin:0 0 20px}
-header p{margin:0 0 16px;font-size:19px;max-width:32em}header .note{font-size:16px;margin:0}
-.day{background:#fff;color:#241a21;border-radius:16px;padding:24px}
-.day b{display:block;font:600 18px/1.5 Alexandria,Arial,sans-serif;margin-bottom:16px}
+/* The same look as the app: navy, one blue, white, space. Type sizes: 14, 18, 24, 40, 56. */
+:root{color-scheme:light;--ink:#0b1f44;--deep:#1b3566;--call:#1f4fd8;--sky:#9dc1ff;--soft:#dce6f6;--tint:#f3f6fb;--mid:#55627a;--control:#7d8aa3;--line:#e1e7f0}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:#fff;color:var(--ink);font:18px/30px 'IBM Plex Sans Arabic',Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}ul{list-style:none}strong,h1,h2,h3,th{font-weight:500}h1,h2,h3{text-wrap:balance}
+a{color:var(--call);text-underline-offset:3px}a:hover{color:var(--ink)}:focus-visible{outline:3px solid var(--call);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1200px;margin:auto;padding-inline:40px}
+.cover{background:var(--ink);color:#fff;padding-block:72px}.cover :focus-visible{outline-color:#fff}
+.cover h1{font-size:56px;line-height:64px;letter-spacing:-.03em;max-width:14em}.lead{font-size:24px;line-height:36px;max-width:33em;margin-top:24px;color:var(--soft)}
+.live{margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:40px;align-items:end}
 .grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
-.grid i{height:52px;border-radius:7px;background:#5a1f46}.grid .a{background:#f2b34c;border:1px solid #7a4a00}.grid .f{background:#fff;border:1px dashed #8a7b84}
-.day p{margin:16px 0 0;font-size:15px}
-nav{position:sticky;top:0;z-index:1;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto}
-nav div{max-width:1168px;margin:auto;padding:0 12px;display:flex}
-nav a{flex:none;display:flex;align-items:center;min-height:48px;padding:0 12px;text-decoration:none;font-size:16px;color:var(--ink)}
-nav a:hover{background:var(--soft)}
-a{color:var(--link)}:focus-visible{outline:3px solid var(--link);outline-offset:-3px}
-main{max-width:1168px;margin:auto;padding:0 24px 72px}
-section{padding-top:72px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
-h2{font-size:clamp(26px,3.6vw,34px);line-height:1.35;margin:0}h3{font-size:20px;line-height:1.5;margin:24px 0 0}
-section>p,section>ul,section>table{max-width:680px;width:100%;margin:0}
-ul{padding-inline-start:22px}li+li{margin-top:8px}
-figure{margin:12px 0}figure a{display:block}img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
-figcaption{margin-top:8px;font-size:15px;line-height:1.5;color:var(--mid)}
-.pair,.trio{display:grid;gap:8px 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start}.trio{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;margin:8px 0;padding:24px;background:var(--soft);border-radius:12px}
-dt{font-size:38px;line-height:1.3}dd{margin:0;font-size:16px;line-height:1.55}
-table{border-collapse:collapse}th,td{text-align:start;padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;color:var(--mid);font-size:15px}
-footer{border-top:1px solid var(--line);margin-top:72px;padding-top:24px;font-size:15px;color:var(--mid)}
+.sq{display:block;aspect-ratio:1.5;border:0;border-radius:4px;padding:6px 8px;background:var(--deep);color:var(--ink);font:500 14px/20px inherit;font-family:inherit;font-size:14px;text-align:start}
+.sq.f{background:none;box-shadow:inset 0 0 0 1px #35507f}.sq.c{background:var(--sky);cursor:pointer;display:flex;align-items:flex-end}.sq.c:hover{background:#fff}.sq[aria-pressed=true]{outline:2px solid #fff;outline-offset:2px}
+.who{min-height:150px;display:flex;flex-direction:column;justify-content:flex-end}.who b{font-weight:500;font-size:24px;line-height:32px}.who span{font-size:14px;line-height:20px;color:var(--sky)}
+.meta{margin-top:56px;display:grid;grid-template-columns:repeat(5,1fr);gap:24px 32px}.meta dt{font-size:14px;line-height:20px;color:var(--sky)}.meta dd{font-size:14px;line-height:22px;margin-top:4px}
+nav{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--line)}nav div{display:flex;overflow-x:auto;gap:24px}nav a{flex:none;min-height:48px;min-width:44px;display:flex;align-items:center;font-size:14px;color:var(--mid);text-decoration:none}nav a:hover{color:var(--ink);text-decoration:underline}nav a:focus-visible{outline-offset:-3px}
+section{padding-block:96px;display:grid;grid-template-columns:minmax(0,1fr);gap:48px}section+section{border-top:1px solid var(--line)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 48px}.text{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;max-width:680px;align-content:start}
+h2{font-size:40px;line-height:48px;letter-spacing:-.02em}h3{font-size:24px;line-height:32px}.small,figcaption{font-size:14px;line-height:20px;color:var(--mid)}
+figure a{display:block}img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 0 0 1px var(--line)}figcaption{margin-top:12px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}.phones{display:grid;grid-template-columns:repeat(3,minmax(0,260px));justify-content:center;gap:48px;padding:48px 24px;background:var(--tint);border-radius:6px}.phones img{border-radius:20px}.phones figcaption{text-align:center}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}.facts dt{font-size:56px;line-height:64px;letter-spacing:-.03em}.facts dd{margin-top:8px;line-height:28px}
+.tag{display:inline-block;padding:0 8px;border-radius:4px;font-size:14px;line-height:22px;white-space:nowrap;background:var(--soft)}.tag.a{background:none;box-shadow:inset 0 0 0 1px var(--control)}.tag.n{background:var(--call);color:#fff}
+.so{padding-top:16px;border-top:1px solid var(--line)}.ask{font-size:40px;line-height:52px;letter-spacing:-.02em;font-weight:500;max-width:20em;text-wrap:balance}
+.text li+li{margin-top:12px}.text .key{display:flex;flex-wrap:wrap;gap:12px 32px}.text .key li{margin:0;display:flex;align-items:center;gap:12px}.key .sq{width:32px;height:32px;aspect-ratio:auto;padding:0;background:var(--soft);cursor:auto}.key .c{background:var(--call)!important}.key .f{background:none;box-shadow:inset 0 0 0 1px var(--control)}
+table{width:100%;border-collapse:collapse;line-height:26px}th,td{text-align:start;vertical-align:top;padding:12px 16px 12px 0;border-top:1px solid var(--line)}thead th{border:0;font-size:14px;line-height:20px;color:var(--mid)}
+.labels{display:flex;flex-wrap:wrap;gap:8px 32px;padding-block:24px;font-size:14px;line-height:22px;color:var(--mid)}
+footer{border-top:1px solid var(--line);padding-block:32px 72px;font-size:14px;line-height:22px;color:var(--mid)}footer p{max-width:680px}
+@media (max-width:860px){.wrap{padding-inline:20px}.cover{padding-block:48px}.cover h1{font-size:40px;line-height:46px}.lead{font-size:18px;line-height:28px}.live{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:40px}.who{min-height:110px;justify-content:flex-start}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}section{padding-block:64px;gap:32px}.split,.pair,.facts{grid-template-columns:minmax(0,1fr)}h2,.ask{font-size:32px;line-height:40px}}
+@media (max-width:640px){.grid{gap:4px}.cover .sq{aspect-ratio:auto;height:44px;padding:0}.cover .sq span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.phones{grid-template-columns:minmax(0,260px);gap:32px}
+table,tbody,tr,td,tbody th{display:block}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}tr{padding-block:12px;border-top:1px solid var(--line)}td,tbody th{border:0;padding:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
-<header><div><div><h1>Fewer empty chairs tomorrow</h1><p>How I designed Dawr, a clinic tool that helps the front desk save tomorrow’s visits before they are lost.</p><p class="note">Concept project. The clinic and all patients are made up.</p></div>
-<div class="day"><b>Tomorrow, three doctors</b><div class="grid" role="img" aria-label="24 visits: 19 confirmed, 5 need a call. 3 times are free."><i class="x"></i><i class="a"></i><i class="x"></i><i class="x"></i><i class="f"></i><i class="x"></i><i class="a"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="a"></i><i class="x"></i><i class="x"></i><i class="f"></i><i class="x"></i><i class="x"></i><i class="a"></i><i class="f"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="a"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i></div><p>19 visits are confirmed. The five amber ones need a call. Three times are still free.</p></div></div></header>
-<nav aria-label="Sections"><div><a href="#summary">Summary</a><a href="#problem">Problem</a><a href="#decisions">Decisions</a><a href="#final">Final design</a><a href="#results">Results</a><a href="#reflection">Reflection</a></div></nav>
-<main><section id="summary"><h2>30-second summary</h2>
-<p>Patients miss visits. In small clinics, one receptionist has to remind them, answer them, move them and fill the empty times, while people stand at the desk.</p>
-<p>I designed <strong>Dawr</strong> (دَور, “turn” in Arabic) for clinics of 1 to 5 doctors, starting with Jordan. It sends the reminders by itself and shows the receptionist only the few visits that need a person, with the reason.</p>
-<ul><li><strong>What it is:</strong> a concept project. No clinic uses it.</li><li><strong>What I did:</strong> research from published studies, product plan, wireframes, visual design, design system, in English and Arabic.</li><li><strong>What I have not done yet:</strong> test it with real receptionists. So this page has no results, only how I would measure them.</li></ul>
-<figure><a href="img/design-screens-Main.webp"><img src="img/design-screens-Main.webp" alt="The Today screen. The queue is on the left, and tomorrow’s five calls are on the right." width="1600" height="1162"></a><figcaption>The receptionist’s first screen: who is here now, and which visits tomorrow need a call.</figcaption></figure>
-</section><section id="problem"><h2>The empty chair nobody planned for</h2>
-<p>I wanted to know if missed visits are a real problem here, and not only in American articles.</p>
-<dl class="facts"><div><dt>45.1%</dt><dd>of appointments missed per patient on average<br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5798732/">University hospital, Jordan, 2014-15</a></dd></div><div><dt>41.3%</dt><dd>after a new 15 JOD fee for coming without an appointment<br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5798732/">Same hospital, Jordan, 2014-15</a></dd></div><div><dt>11.3%</dt><dd>of 1.09 million appointments missed<br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6894458/">Specialist hospital, Saudi Arabia, 2014</a></dd></div></dl>
-<p>The fee helped only a little. That made me think the answer is not to punish patients.</p>
-<p>One honest limit: these are big hospitals. I found no public numbers for small private clinics in Jordan, Saudi Arabia or the UAE.</p>
-</section><section id="role"><h2>My role</h2>
-<p>This is a solo concept project. I set the goal, the users, the market and the rules, and chose the main story. I approved the new focus and each phase up to the product plan.</p>
-<p>I worked with an AI assistant. It searched and read the published studies, recommended options, and drew the screens and wrote the text from my brief. My strictest rule for it was simple: never invent an interview, a quote, a test or a number.</p>
-</section><section id="research"><h2>Learning without interviews</h2>
-<p>I decided to use public sources only, so there are no interviews in this project. The research covers hospital studies from Jordan and Saudi Arabia, a review of prediction tools, an evaluation of a pilot in England, and the websites of five competitors.</p>
-<p>I did not make personas with invented names and quotes. I wrote what is known about each user, what I am guessing, and what nobody has told me yet.</p>
-<p>Then the research changed the project. Arabic clinic software with WhatsApp reminders is already sold in Jordan, and it is cheap. “Manage your clinic” was not a new idea. So I moved the focus to one smaller job: <strong>keep the schedule full</strong>.</p>
-</section><section id="insights"><h2>It is not only about forgetting</h2>
-<p><strong>Life gets in the way.</strong> In a children’s dental study in Jordan, parents named illness (20.7%) and family duties (15.5%) more than forgetting (11.2%). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11556521/">Jordan, 2023-24</a>. A reminder alone does not help someone who cannot come. Moving the visit does.</p>
-<p><strong>Staff need to know whom to call.</strong> In a pilot in England, staff were unsure which patients to call, and some callers could not rebook the visit themselves. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12718563/">England, 2025</a>.</p>
-<p><strong>Calling the right people works.</strong> Phone calls to high-risk patients cut missed visits by about 39% across three trials. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9933067/">review of high-income countries, 2022</a>. Past missed visits were the best signal in the Saudi study. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6894458/">Saudi Arabia, 2014</a>.</p>
-<p><strong>Someone often wants the empty time.</strong> At a large US provider, patients accepted an earlier time for 24.6% of waitlisted appointments. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11938453/">USA, 2023</a>.</p>
-<p>So my main question became: <strong>how might we show the few patients who need a call, and leave the rest alone?</strong></p>
-<figure><a href="img/diagrams-flow-d-risk.webp"><img src="img/diagrams-flow-d-risk.webp" alt="Flow chart: from reminder to reply, to the call list, to the result of the call." width="1600" height="415" loading=lazy></a><figcaption>The main flow. Most patients never reach the call list.</figcaption></figure>
-</section><section id="decisions"><h2>Five choices, and what each one cost</h2>
-<h3>The queue leads, the calls stay visible</h3>
-<p>I drew two first screens. In A, the people at the desk come first. In B, the calls come first. I chose A, because a person standing in front of you cannot wait. The cost: on a busy morning, calls are easier to ignore.</p>
-<div class="pair"><figure><a href="img/wireframes-Main.webp"><img src="img/wireframes-Main.webp" alt="Wireframe A with the queue as the largest part" width="1200" height="844" loading=lazy></a><figcaption>A: the queue leads (chosen)</figcaption></figure><figure><a href="img/wireframes-Dashboard-B.webp"><img src="img/wireframes-Dashboard-B.webp" alt="Wireframe B with the call list as the largest part" width="1200" height="1059" loading=lazy></a><figcaption>B: the calls lead</figcaption></figure></div>
-<h3>A reason in words, not a score</h3>
-<p>The app never says “72% risk”. It says “Missed 2 of the last 4 visits”. The receptionist can check it, explain it, or remove the name. The cost: a simple rule will miss some patients that a trained model could find.</p>
-<figure><a href="img/design-screens-Needs-a-call.webp"><img src="img/design-screens-Needs-a-call.webp" alt="The Needs a call screen: five names, the reason for Lama Jaber, the phone number and five possible results." width="1600" height="1125" loading=lazy></a><figcaption>The reason comes before the phone number.</figcaption></figure>
-<h3>The app suggests, a person decides</h3>
-<p>Dawr never cancels, moves or gives away a visit alone. The cost is a few more taps every day. I accept it, because a wrong automatic change can cost a patient their visit.</p>
-<h3>Moving a visit is as easy as confirming it</h3>
-<p>During the call, the receptionist sees three near times and one button. The old time is kept until the new one is saved.</p>
-<figure><a href="img/design-screens-Calendar.webp"><img src="img/design-screens-Calendar.webp" alt="The calendar with three doctors side by side and a panel to move Rami’s visit." width="1600" height="1088" loading=lazy></a><figcaption>Moving a visit without leaving the calendar.</figcaption></figure>
-<h3>The front desk does not see medical notes</h3>
-<p>Names, phone numbers and times are enough to do the job. The cost: sometimes the receptionist has to ask the doctor.</p>
-<div class="pair"><figure><a href="img/design-screens-Patient.webp"><img src="img/design-screens-Patient.webp" alt="The patient profile for the receptionist, with medical information locked" width="1200" height="853" loading=lazy></a><figcaption>What the receptionist sees</figcaption></figure><figure><a href="img/design-screens-Patient-doctor.webp"><img src="img/design-screens-Patient-doctor.webp" alt="The patient profile for the doctor, with medical notes" width="1200" height="900" loading=lazy></a><figcaption>What the doctor sees</figcaption></figure></div>
-</section><section id="iterations"><h2>What changed on the way</h2>
-<p>These changes came from research and from checking the screens, not from user tests.</p>
-<ul><li><strong>The focus.</strong> From “manage the clinic” to “keep the schedule full”, after I saw what competitors already sell.</li><li><strong>The week view.</strong> Three doctors in one week was too crowded to read. It became “Free times”: only the times you can book.</li><li><strong>One word, two meanings.</strong> “Arrived” was a button and also a status. The button is now “Check in”.</li><li><strong>A button that answered for you.</strong> On the call screen, “Confirmed” looked already chosen. Now all results look the same until you pick one.</li></ul>
-<div class="pair"><figure><a href="img/wireframes-Calendar-B.webp"><img src="img/wireframes-Calendar-B.webp" alt="Grey wireframe of the free times view" width="1200" height="780" loading=lazy></a><figcaption>Free times, wireframe</figcaption></figure><figure><a href="img/design-screens-Free-times.webp"><img src="img/design-screens-Free-times.webp" alt="Final design of the free times view" width="1200" height="780" loading=lazy></a><figcaption>Free times, final</figcaption></figure></div>
-</section><section id="visual"><h2>A clinic that does not look like a hospital</h2>
-<p>I compared three directions. Green was friendly, but green already means “confirmed”. Black and red was very clear, but red in a clinic feels like an emergency.</p>
-<p>I went with a deep aubergine. It says nothing medical and nothing urgent, so the other colors can keep their jobs: green for confirmed, amber for “needs a person”, red only for errors, cancelling and allergies. A missed visit is amber, not red. We do not know why the person did not come.</p>
-<div class="trio"><figure><a href="img/design-screens-Direction-1.webp"><img src="img/design-screens-Direction-1.webp" alt="Direction 1, Warm desk, aubergine and amber" width="1200" height="1228" loading=lazy></a><figcaption>Warm desk (chosen)</figcaption></figure><figure><a href="img/design-screens-Direction-2.webp"><img src="img/design-screens-Direction-2.webp" alt="Direction 2, Pine and apricot, green" width="1200" height="1228" loading=lazy></a><figcaption>Pine and apricot</figcaption></figure><figure><a href="img/design-screens-Direction-3.webp"><img src="img/design-screens-Direction-3.webp" alt="Direction 3, Appointment book, black and red" width="1200" height="1228" loading=lazy></a><figcaption>Appointment book</figcaption></figure></div>
-<p>The small grid became the sign of the product. One row is one doctor, one box is one visit. You see tomorrow in a second: full, at risk, or free.</p>
-<figure><a href="img/design-screens-System-2.webp"><img src="img/design-screens-System-2.webp" alt="Icons, buttons, inputs, status tags, calendar items and the tomorrow grid." width="1600" height="1505" loading=lazy></a><figcaption>The parts every screen is built from.</figcaption></figure>
-</section><section id="final"><h2>The final design, in two directions</h2>
-<p>Arabic is not a translation at the end. The whole layout turns: the menu, the calendar, the arrows. Phone numbers and times still read left to right.</p>
-<div class="pair"><figure><a href="img/design-screens-Main.webp"><img src="img/design-screens-Main.webp" alt="Today screen in English" width="1200" height="872" loading=lazy></a><figcaption>English</figcaption></figure><figure><a href="img/design-screens-Main-ar.webp"><img src="img/design-screens-Main-ar.webp" alt="Today screen in Arabic, right to left" width="1200" height="872" loading=lazy></a><figcaption>Arabic</figcaption></figure></div>
-<p>I also designed the moments when things do not go as planned: nothing to do, loading, no internet, and a change you can undo.</p>
-<div class="pair"><figure><a href="img/design-screens-Needs-a-call-moved.webp"><img src="img/design-screens-Needs-a-call-moved.webp" alt="Success message with undo after a visit was moved" width="1200" height="938" loading=lazy></a><figcaption>Success, with undo</figcaption></figure><figure><a href="img/design-screens-Needs-a-call-error.webp"><img src="img/design-screens-Needs-a-call-error.webp" alt="Error message with a try again button" width="1200" height="581" loading=lazy></a><figcaption>No internet</figcaption></figure></div>
-<p>The owner gets one page of numbers, including a hard one: who was on the call list and was never contacted. All numbers in this picture are sample data.</p>
-<figure><a href="img/design-screens-Reports.webp"><img src="img/design-screens-Reports.webp" alt="Owner report with sample data for December 2026." width="1600" height="950" loading=lazy></a><figcaption>Sample data for the design. Not real results.</figcaption></figure>
-<figure><a href="img/design-screens-Website.webp"><img src="img/design-screens-Website.webp" alt="The marketing website with the tomorrow grid at the top." width="1600" height="2519" loading=lazy></a><figcaption>The marketing website. No invented customers, numbers or quotes.</figcaption></figure>
-</section><section id="results"><h2>How I would know it works</h2>
-<p>There are no results yet. I have a test ready: five people who work at a clinic front desk, five tasks, about 30 minutes each, in Arabic. The rules for what to change are already written, so I cannot bend them later.</p>
-<p>In a real clinic I would measure four weeks before and four weeks after:</p>
-<table><thead><tr><th scope="col">Measure</th><th scope="col">What I hope to see</th></tr></thead><tbody><tr><td>Missed visits ÷ booked visits</td><td>Goes down</td></tr><tr><td>Visits changed in time ÷ booked visits</td><td>Goes up. This is good news.</td></tr><tr><td>Free times filled again ÷ free times</td><td>Goes up</td></tr><tr><td>Patients contacted ÷ patients on the call list</td><td>Close to all</td></tr><tr><td>Time spent on reminders</td><td>Does not go up</td></tr></tbody></table>
-<p>I set no target like “30% fewer missed visits”. I have no starting number for a small clinic, so any target would be a guess.</p>
-</section><section id="reflection"><h2>What I take with me</h2>
-<p>The biggest lesson was that the first idea already existed. Finding that out early made the project smaller and clearer.</p>
-<p>The weak point is clear too. No receptionist in Jordan has told me that I am right. Maybe calls are not their biggest problem. Maybe five names is too many on a Sunday morning.</p>
-<p>So my next step is not another screen. It is a chair next to a front desk, and a morning of watching.</p>
+<header class="cover"><div class="wrap"><h1>Fewer empty chairs tomorrow</h1><p class="lead">How I designed Dawr, a clinic app that shows the front desk which of tomorrow’s visits need a call, while there is still time to save them.</p>
+<div class="live"><div class="grid" role="group" aria-label="Tomorrow for three doctors: 19 visits ready, 5 need a call, 3 free times. Choose a bright square to see why."><i class="sq "></i><button type="button" class="sq c" aria-pressed="false" data-who="Rami H., 9:30" data-why="Wants to change the time." aria-label="Rami H., 9:30"><span>9:30</span></button><i class="sq "></i><i class="sq "></i><i class="sq f"></i><i class="sq "></i><button type="button" class="sq c" aria-pressed="false" data-who="Aya B., 12:00" data-why="The message was not delivered." aria-label="Aya B., 12:00"><span>12:00</span></button><i class="sq "></i><i class="sq "></i><i class="sq "></i><i class="sq "></i><button type="button" class="sq c" aria-pressed="true" data-who="Lama J., 10:00" data-why="Missed 2 of the last 4 visits. No reply to 2 messages." aria-label="Lama J., 10:00"><span>10:00</span></button><i class="sq "></i><i class="sq "></i><i class="sq f"></i><i class="sq "></i><i class="sq "></i><button type="button" class="sq c" aria-pressed="false" data-who="Zaid W., 13:00" data-why="No reply to 2 messages. New here, not enough history." aria-label="Zaid W., 13:00"><span>13:00</span></button><i class="sq f"></i><i class="sq "></i><i class="sq "></i><i class="sq "></i><button type="button" class="sq c" aria-pressed="false" data-who="Fadi N., 11:00" data-why="No reply to 2 messages." aria-label="Fadi N., 11:00"><span>11:00</span></button><i class="sq "></i><i class="sq "></i><i class="sq "></i><i class="sq "></i></div><div class="who" aria-live="polite"><span>Tomorrow. Tap a bright square to see why.</span><b>Lama J., 10:00</b><p>Missed 2 of the last 4 visits. No reply to 2 messages.</p></div></div>
+<dl class="meta"><div><dt>Type</dt><dd>Concept project with a working demo</dd></div><div><dt>Main user</dt><dd>Receptionist in a private clinic with 1 to 5 doctors</dd></div><div><dt>Market</dt><dd>Jordan first</dd></div><div><dt>Languages</dt><dd>Arabic and English</dd></div><div><dt>My role</dt><dd>Product and UI/UX design</dd></div></dl></div></header>
+<nav aria-label="Sections"><div class="wrap"><a href="#summary">Summary</a><a href="#problem">Problem</a><a href="#role">My role</a><a href="#research">Research</a><a href="#insights">Insights</a><a href="#decisions">Decisions</a><a href="#iterations">Changes</a><a href="#design">Final design</a><a href="#measure">Measuring</a><a href="#reflection">Reflection</a></div></nav>
+<main class="wrap"><div class="labels"><span><span class="tag f">Fact</span> has a source</span><span><span class="tag a">Assumption</span> is my guess</span><span><span class="tag n">Needs testing</span> is still open</span><span>The clinic and all patients are made up.</span></div>
+
+<section id="summary">
+<div class="split"><div><h2>30-second summary</h2></div><div class="text">
+
+<p><strong>The problem.</strong> Patients miss visits. In a small clinic, the person at the front desk has to remind them, answer them, move them and fill the empty times, while other people stand at the desk.</p>
+<p><strong>The idea.</strong> Dawr (دَور, “turn” in Arabic) sends the reminders. Then it shows the receptionist only the few visits that need a person, and says why.</p>
+<p><strong>Where it is now.</strong> I researched it, planned it, designed it in two languages and turned it into a working demo. No clinic uses it, and no receptionist has tested it yet. So this page has no results, only how I would measure them.</p>
+</div></div>
+<figure><a href="img/app-today.webp"><img src="img/app-today.webp" width="1900" height="1438" alt="The Today screen in English. Patients of today are in a list. At the side, a small grid shows tomorrow, and five visits need a call."></a><figcaption>The first screen of the day: who is here now, and which visits tomorrow need a call.</figcaption></figure>
 </section>
-<footer>Dawr is a working name. Research notes are from published sources, and each number links to its source. No users were interviewed or tested.</footer></main>
+<section id="problem">
+<div class="split"><div><h2>A missed visit is more than an empty chair</h2></div><div class="text">
+
+<p>When a patient does not come, the doctor waits, and someone who wanted that time never got it. I wanted to know how often this happens near us.</p>
+</div></div>
+<dl class="facts"><div><dt>45.1%</dt><dd>of appointments missed per patient, on average<br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5798732/">University hospital, Jordan, 2014-15</a> <span class="tag f">Fact</span></dd></div><div><dt>21%</dt><dd>of 1,712 appointments missed<br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12041131/">Hospital rehabilitation department, Saudi Arabia, 2023</a> <span class="tag f">Fact</span></dd></div><div><dt>11.3%</dt><dd>of 1.09 million appointments missed<br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6894458/">Specialist hospital, Saudi Arabia, 2014</a> <span class="tag f">Fact</span></dd></div></dl>
+<div class="split"><div></div><div class="text">
+<p>The hospital in Jordan also started a 15 JOD fee for coming without an appointment. Missed visits only went down to 41.3%. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5798732/">Jordan, 2014-15</a> <span class="tag f">Fact</span></p>
+<p><strong>One honest limit.</strong> These are hospitals, and the Jordan numbers are old. I found no public number for small private clinics in Jordan, Saudi Arabia or the UAE. That these clinics have the same problem is a guess. <span class="tag a">Assumption</span></p>
+</div></div>
+</section>
+<section id="role">
+<div class="split"><div><h2>My role</h2></div><div class="text">
+
+<p>This is a solo concept project. I chose the problem, the users, the market and the rules. I approved the research and the plan, reviewed the design, and sent it back when it was not good enough.</p>
+<p>I worked with an AI assistant. It read the studies, suggested options, drew the screens, built the demo and wrote the first version of this text. My strictest rule for it: never invent an interview, a quote, a test or a number.</p>
+</div></div>
+</section>
+<section id="research">
+<div class="split"><div><h2>My first idea already existed</h2></div><div class="text">
+
+<p>I used public sources only: studies, health reports and the websites of five competitors. I did no interviews. So I did not make personas with invented names and quotes. For each user I wrote what is known, what I am guessing, and what I still have to ask.</p>
+<p>I started with “manage your clinic in Arabic, with WhatsApp reminders”. Then I looked at what clinics can already buy.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Product</th><th scope="col">Price</th><th scope="col">What its website shows</th></tr></thead><tbody><tr><th scope=row><a href="https://tebbdesk.com/">TebbDesk, Jordan</a></th><td>20 JOD a month, up to 3 doctors</td><td>Arabic, calendar, billing. Staff tap to send each WhatsApp reminder.</td></tr><tr><th scope=row><a href="https://www.sijllat.com/">Eyadati, Jordan</a></th><td>50 JOD a year</td><td>Arabic and English, files, billing, WhatsApp reminders.</td></tr><tr><th scope=row><a href="https://clinicy.com.sa/ar/about">Clinicy, Saudi Arabia</a></th><td>Not found</td><td>Arabic and English, claims, billing. Says its reminders follow patient behavior.</td></tr></tbody></table></div>
+<p class="small">Read on company websites in December 2026. I did not use the products.</p>
+<p>So reminders are not a new idea. What I did not clearly see on these websites is the work <strong>after</strong> the reminder: who did not answer, why the visit looks risky, and a quick way to move it. <span class="tag a">Assumption</span></p>
+<p>I made the project smaller. Not “manage the clinic”, but <strong>keep tomorrow full</strong>.</p>
+</div></div>
+</section>
+<section id="insights">
+<div class="split"><div><h2>It is not only about forgetting</h2></div><div class="text">
+
+</div></div>
+<div class="split"><div><h3>Life gets in the way</h3></div><div class="text">
+
+<p>In a study of children’s dental visits in Jordan, parents named illness (20.7%) and family duties (15.5%) more often than forgetting (11.2%). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11556521/">Jordan, 2023-24</a> <span class="tag f">Fact</span></p>
+<p class="so"><strong>For the design:</strong> A reminder does not help someone who cannot come. Moving the visit must be as easy as confirming it.</p>
+</div></div>
+<div class="split"><div><h3>Staff did not know whom to call</h3></div><div class="text">
+
+<p>A pilot in England gave hospital staff a tool that predicts missed visits. Staff were often unsure whom to call and when, and some could not rebook the visit themselves. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12718563/">England, 2025</a> <span class="tag f">Fact</span></p>
+<p class="so"><strong>For the design:</strong> Show a short list. Give each name a reason and a clear next step.</p>
+</div></div>
+<div class="split"><div><h3>Calling the right people helps</h3></div><div class="text">
+
+<p>In three trials, calls to patients at high risk cut missed visits by about 39%. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9933067/">Review of high-income countries, 2022</a> <span class="tag f">Fact</span></p>
+<p>The best sign was simple: visits the patient missed before. Age, gender and nationality said very little. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6894458/">Saudi Arabia, 2014</a> <span class="tag f">Fact</span></p>
+<p class="so"><strong>For the design:</strong> Use only visits and replies. Never use personal details.</p>
+</div></div>
+<div class="split"><div><h3>Someone may want the empty time</h3></div><div class="text">
+
+<p>At a large provider in the USA, patients took an earlier time for 24.6% of the appointments on its waiting list. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11938453/">USA, 2023</a> <span class="tag f">Fact</span></p>
+<p class="so"><strong>For the design:</strong> When a time opens, show who asked to come sooner.</p>
+</div></div>
+<p class="ask">How might we show the few patients who need a call, and leave the rest alone?</p>
+</section>
+<section id="decisions">
+<div class="split"><div><h2>Five choices, and what each one cost</h2></div><div class="text">
+
+</div></div>
+<div class="split"><div><h3>The people at the desk come first</h3></div><div class="text">
+
+<p>I compared two first screens. In A, today’s patients lead. In B, tomorrow’s calls lead. I chose A, because a person standing in front of you cannot wait.</p>
+<p class="so"><strong>The cost:</strong> On a busy morning, the calls are easier to ignore. The usability test has a task for this. <span class="tag n">Needs testing</span></p>
+</div></div>
+<div class="pair"><figure><a href="img/wireframes-Main.webp"><img src="img/wireframes-Main.webp" width="1200" height="844" alt="Grey wireframe A. The list of today’s patients is the largest part." loading="lazy"></a><figcaption>A: today’s patients lead (chosen)</figcaption></figure><figure><a href="img/wireframes-Dashboard-B.webp"><img src="img/wireframes-Dashboard-B.webp" width="1200" height="1059" alt="Grey wireframe B. The list of calls is the largest part." loading="lazy"></a><figcaption>B: the calls lead</figcaption></figure></div>
+<div class="split"><div><h3>A reason in words, not a score</h3></div><div class="text">
+
+<p>The app never says “72% risk”. It says “Missed 2 of the last 4 visits”. The receptionist can check it, explain it, or take the name off the list.</p>
+<p class="so"><strong>The cost:</strong> A simple rule can miss patients that a trained model would find. <span class="tag a">Assumption</span></p>
+</div></div>
+<figure><a href="img/app-calls.webp"><img src="img/app-calls.webp" width="1900" height="1552" alt="The Needs a call screen. Five names are on the left. Lama Jaber is open, with the reason, her phone number and five possible results of the call." loading="lazy"></a><figcaption>The reason comes before the phone number.</figcaption></figure>
+<div class="split"><div><h3>The app suggests, a person decides</h3></div><div class="text">
+
+<p>Dawr never cancels a visit, moves it or gives the time to someone else alone. After a change, a message offers Undo.</p>
+<p class="so"><strong>The cost:</strong> A few more taps every day. I accept that, because one wrong automatic change can cost a patient their visit. </p>
+</div></div>
+<div class="split"><div><h3>Move the visit during the call</h3></div><div class="text">
+
+<p>The three nearest free times are ready next to the calendar. The old time is kept until the new one is saved.</p>
+<p class="so"><strong>The cost:</strong> Only three times are offered first. For another one, the receptionist taps the calendar. </p>
+</div></div>
+<figure><a href="img/app-move.webp"><img src="img/app-move.webp" width="1900" height="1451" alt="The calendar with three doctors side by side. Rami Hamdan’s visit is selected and three new times are offered." loading="lazy"></a><figcaption>Rami wants another time. The receptionist does not need to leave the calendar.</figcaption></figure>
+<div class="split"><div><h3>The front desk does not see medical notes</h3></div><div class="text">
+
+<p>Names, phone numbers and times are enough to do this job. Messages to patients never say why they are coming.</p>
+<p class="so"><strong>The cost:</strong> Sometimes the receptionist will have to ask the doctor. </p>
+</div></div>
+<div class="pair"><figure><a href="img/app-patient-desk.webp"><img src="img/app-patient-desk.webp" width="1200" height="969" alt="Lama Jaber’s profile for the receptionist. Medical information is locked." loading="lazy"></a><figcaption>What the receptionist sees</figcaption></figure><figure><a href="img/app-patient-doctor.webp"><img src="img/app-patient-doctor.webp" width="1200" height="1172" alt="Lama Jaber’s profile for the doctor, with an allergy and a medical note." loading="lazy"></a><figcaption>What the doctor sees</figcaption></figure></div>
+</section>
+<section id="iterations">
+<div class="split"><div><h2>Three looks to get it right</h2></div><div class="text">
+
+<p>The work under the screens stayed the same. The look changed twice, because I was not happy with it. These changes come from my own review, not from user tests.</p>
+</div></div>
+<div class="split"><div><h3>1. Purple and careful</h3></div><div class="text">
+
+<p>The first design was clear, and every step worked. But it looked like any office tool: white boxes, thin borders, no idea behind it.</p>
+</div></div>
+<figure><a href="img/design-screens-Main.webp"><img src="img/design-screens-Main.webp" width="1200" height="872" alt="The first Today screen, in dark purple with amber labels and bordered cards." loading="lazy"></a><figcaption>First look</figcaption></figure>
+<div class="split"><div><h3>2. Tiles from old Amman houses</h3></div><div class="text">
+
+<p>Then the design went the other way. Every visit became a patterned floor tile, and a loose yellow tile meant “call this patient”. It had a strong character. But this is a tool for a busy desk, and I wanted it minimal.</p>
+</div></div>
+<div class="pair"><figure><a href="img/app-tile-website.webp"><img src="img/app-tile-website.webp" width="1200" height="806" alt="The tile version of the website: pink, with a large patterned floor and tilted yellow tiles." loading="lazy"></a><figcaption>Second look, website</figcaption></figure><figure><a href="img/app-tile-today.webp"><img src="img/app-tile-today.webp" width="1200" height="806" alt="The tile version of the Today screen, with a pattern for each doctor." loading="lazy"></a><figcaption>Second look, Today screen</figcaption></figure></div>
+<div class="split"><div><h3>3. Navy, one blue, and space</h3></div><div class="text">
+
+<p>I kept the best part of the tiles: one square is one visit. I removed the patterns, the pink and the yellow.</p>
+<p>My first brief said “avoid the generic blue medical look”, and I still ended up with blue. The difference is that strong blue has one job here. It means “this needs you”.</p>
+</div></div>
+<figure><a href="img/app-website.webp"><img src="img/app-website.webp" width="1900" height="967" alt="The website in navy. A grid of squares shows tomorrow, and five bright squares need a call." loading="lazy"></a><figcaption>Final look. In the demo, a bright square turns quiet when its call is done.</figcaption></figure>
+<div class="split"><div><h3>Smaller changes</h3></div><div class="text">
+
+<ul><li><strong>The week view became “Free times”.</strong> A full week of three doctors was too crowded to read.</li><li><strong>“Arrived” became “Check in”.</strong> The same word was a button and a status.</li><li><strong>Sign-up went from three steps to two.</strong> It asks only what the app needs to start.</li></ul>
+</div></div>
+<div class="pair"><figure><a href="img/wireframes-Calendar-B.webp"><img src="img/wireframes-Calendar-B.webp" width="1200" height="780" alt="Grey wireframe of the free times view." loading="lazy"></a><figcaption>Free times, wireframe</figcaption></figure><figure><a href="img/app-free.webp"><img src="img/app-free.webp" width="1200" height="969" alt="The final free times view: only the times you can book, for five working days." loading="lazy"></a><figcaption>Free times, final</figcaption></figure></div>
+</section>
+<section id="design">
+<div class="split"><div><h2>One square is one visit</h2></div><div class="text">
+
+<p>One row is one doctor. A pale square is ready, a strong blue square needs a call, and an outline is a free time. Each screen that uses the grid also says it in words, so color is never the only sign.</p>
+<ul class="key"><li><i class="sq "></i>Ready</li><li><i class="sq c"></i>Needs a call</li><li><i class="sq f"></i>Free time</li></ul>
+</div></div>
+<div class="split"><div><h3>Arabic is a real layout</h3></div><div class="text">
+
+<p>The whole screen turns: the menu, the calendar, the arrows. Phone numbers still read from left to right.</p>
+</div></div>
+<figure><a href="img/app-today-ar.webp"><img src="img/app-today-ar.webp" width="1900" height="1426" alt="The Today screen in Arabic. The menu is on the right and the whole layout is mirrored." loading="lazy"></a><figcaption>The same screen in Arabic</figcaption></figure>
+<div class="phones"><figure><a href="img/app-phone-calls.webp"><img src="img/app-phone-calls.webp" width="600" height="1298" alt="The call list in Arabic on a phone." loading="lazy"></a><figcaption>Calls</figcaption></figure><figure><a href="img/app-phone-calendar.webp"><img src="img/app-phone-calendar.webp" width="600" height="1298" alt="The calendar in Arabic on a phone." loading="lazy"></a><figcaption>Calendar</figcaption></figure><figure><a href="img/app-phone-today.webp"><img src="img/app-phone-today.webp" width="600" height="1298" alt="The Today screen in Arabic on a phone." loading="lazy"></a><figcaption>Today</figcaption></figure></div>
+<div class="split"><div><h3>Good news and mistakes</h3></div><div class="text">
+
+<p>After a call, a short message says what happened, with Undo. When there is nobody left to call, the screen offers the next useful thing: fill the free times.</p>
+</div></div>
+<div class="pair"><figure><a href="img/app-undo.webp"><img src="img/app-undo.webp" width="1200" height="969" alt="After a call, a message says Lama J. is confirmed, with an Undo button." loading="lazy"></a><figcaption>Done, with Undo</figcaption></figure><figure><a href="img/app-empty.webp"><img src="img/app-empty.webp" width="1200" height="969" alt="The call list is empty. The screen says no calls are needed and offers to fill the free times." loading="lazy"></a><figcaption>Nobody left to call</figcaption></figure></div>
+<div class="split"><div><h3>One page for the owner</h3></div><div class="text">
+
+<p>The report also shows a number nobody likes: how many patients were on the call list and were never contacted.</p>
+</div></div>
+<figure><a href="img/app-reports.webp"><img src="img/app-reports.webp" width="1900" height="1276" alt="The report for the clinic owner, with missed visits shown as squares for each week." loading="lazy"></a><figcaption>Sample data for the design. These are not real results.</figcaption></figure>
+<div class="split"><div></div><div class="text">
+<p><strong>What I checked.</strong> The main steps work in the demo. Nothing is cut off at four screen sizes in both languages, and an automatic accessibility check found no problems.</p>
+<p><strong>What I did not check.</strong> A real phone, a person who uses a screen reader, and a native Arabic reader’s opinion of the text.</p>
+</div></div>
+</section>
+<section id="measure">
+<div class="split"><div><h2>How I would know it works</h2></div><div class="text">
+
+<p>There are no results yet. <span class="tag n">Needs testing</span> The usability test is ready: five people who work at a clinic front desk, five tasks, about 30 minutes each, in Arabic. The rules for what to change are written before the test, so I cannot bend them later.</p>
+<p>In a real clinic, I would then compare four weeks before with four weeks after:</p>
+<div class="scroll"><table><thead><tr><th scope="col">What I would measure</th><th scope="col">What I hope to see</th></tr></thead><tbody><tr><th scope=row>Missed visits, out of all booked visits</th><td>Goes down</td></tr><tr><th scope=row>Visits changed in time, out of all booked visits</th><td>Goes up. This is good news.</td></tr><tr><th scope=row>Free times that were filled again</th><td>Goes up</td></tr><tr><th scope=row>Patients on the call list who were contacted</th><td>Close to all</td></tr><tr><th scope=row>Time spent on reminders</th><td>Does not go up</td></tr></tbody></table></div>
+<p>I set no target like “30% fewer missed visits”. I have no starting number for a small clinic, so any target would be a guess.</p>
+</div></div>
+</section>
+<section id="reflection">
+<div class="split"><div><h2>What I take with me</h2></div><div class="text">
+
+<p><strong>Finding out early that my idea existed was a gift.</strong> It made the project smaller and clearer.</p>
+<p><strong>A design can work and still not be good.</strong> The first version did its job, and I still sent it back. The bold version taught me what to keep.</p>
+<p><strong>The weak point is clear.</strong> No receptionist in Jordan has told me that I am right. Maybe most of their patients just walk in. Maybe five calls is too many for a Sunday morning. <span class="tag n">Needs testing</span></p>
+<p>So my next step is not another screen. It is a chair next to a front desk, and a morning of watching.</p>
+</div></div>
+</section>
+<footer><p>Dates next to numbers are the years of the data, or the year of a review or report. Every number links to its source. No users were interviewed or tested. Dawr is a working name.</p></footer></main>
+<script>const w=document.querySelector('.who');document.querySelector('.grid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.grid button').forEach(x=>x.setAttribute('aria-pressed',x===b));w.querySelector('b').textContent=b.dataset.who;w.querySelector('p').textContent=b.dataset.why})</script>
 </body></html>

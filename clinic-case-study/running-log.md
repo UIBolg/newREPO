@@ -12,8 +12,8 @@ Sources with links are in each phase file. Status: **Done**, **Proposed** (waiti
 | 3. Define | Approved 2026-12-27 |
 | 4. Plan the solution | Approved 2026-12-27 |
 | 5. Wireframes and test | Wireframes and test plan finished. Designer said “finish all the steps” on 2026-12-27. **Test not done.** |
-| 6. Visual design | Finished 2026-12-27, waiting for the designer's review |
-| 7. Case study | Written 2026-12-27, waiting for the designer's review |
+| 6. Visual design | First look finished 2026-12-27. Designer sent it back twice on 2026-12-28. Now navy and minimal, built as a real app. |
+| 7. Case study | Written 2026-12-27. Rewritten 2026-12-28 with the real app and the three looks. Waiting for the designer's review. |
 
 ## Decisions
 
@@ -48,6 +48,9 @@ Sources with links are in each phase file. Status: **Done**, **Proposed** (waiti
 | D27 | 2026-12-27 | The "tomorrow grid" is the sign of the product | Shows full, at risk and free in one look | Proposed |
 | D28 | 2026-12-27 | Working name "Dawr / دَور" (turn) | Short, and works in both languages. Trademark not checked. | Proposed |
 | D29 | 2026-12-27 | Doctors see reports about their own visits only | The owner needs the whole clinic; a doctor does not | Proposed |
+| D30 | 2026-12-27 | Build the design as a real React app with a working demo | Designer's request | Done |
+| D31 | 2026-12-28 | Second look: every visit is a patterned floor tile, as in old Amman houses. Idea from the assistant. | Designer said the UI had a "bad sense in art and design" | Replaced by D32 |
+| D32 | 2026-12-28 | Third look: navy, one strong blue, minimal. Replaces D25 and D26. | Designer's request. The first brief said to avoid the generic blue medical look, so strong blue has one job: "this needs attention". | Done, waiting for final OK |
 
 ## Changes
 
@@ -60,6 +63,10 @@ Sources with links are in each phase file. Status: **Done**, **Proposed** (waiti
 | 2026-12-27 | Button "Arrived" | Button "Check in" | The same word was a button and a status |
 | 2026-12-27 | Call results: "Confirmed" looked already chosen (wireframe) | All results look the same until one is picked | It answered for the receptionist |
 | 2026-12-27 | Test with English wireframes | Test with the finished Arabic screens | The testers work in Arabic |
+| 2026-12-28 | Aubergine and amber | Floor tiles in pink, aubergine and yellow | Designer: no sense of art |
+| 2026-12-28 | Floor tiles | Navy and blue, plain squares | Designer: "use blue or navy palette, make it minimal" |
+| 2026-12-28 | Sign-up in three steps | Sign-up in two steps | The app asks only what it needs to start |
+| 2026-12-28 | Call results looked the same until one was picked | The most likely result is the dark button again | Changed when the app was built with one main action per screen. **NEEDS TESTING**: it may answer for the receptionist. |
 
 D4-D7 were in the Phase 1 report but were not confirmed one by one. They stay "Proposed". Phase 2 had no interviews, so they were checked only against published studies.
 

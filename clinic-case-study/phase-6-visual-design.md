@@ -1,6 +1,8 @@
 # Phase 6: Visual design
 
-Status: finished, waiting for your review. All people, clinics and numbers on the screens are fake.
+**Update, 2026-12-28:** this file shows the first look. The final look is navy and minimal, and lives in the working app. The story of the three looks is in [phase-7-case-study.md](phase-7-case-study.md).
+
+Status: first look, replaced. All people, clinics and numbers on the screens are fake.
 
 Canvas with 41 screens: https://claude.ai/artifact/8iYKpU5HnCSbBrn9yXEDLB (private to you until you share it). Pictures are in [design/screens](design/screens).
 
