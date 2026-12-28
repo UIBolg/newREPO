@@ -116,13 +116,13 @@ function render() {
     el.dir = L ? 'rtl' : 'ltr'; el.lang = L ? 'ar' : 'en';
     const at = S.scr + S.tid + S.tab + S.step, y = last[d] === at ? el.querySelector('.body')?.scrollTop : 0, bx = el.querySelector('.br')?.scrollLeft;
     const on = { tour:'find', org:'find' }[S.scr] || S.scr;
-    el.innerHTML = `<div class="sh"><div class="ah"><div class="logo"><i></i>${'Play Square'}</div><button type="button" class="lb" data-a="lang:${d}" lang="${L ? 'en' : 'ar'}">${L ? 'English' : 'العربية'}</button></div><div class="body">${V[S.scr]()}</div>
-    <nav class="n">${[['home',t('Home','الرئيسية')],['find',t('Compete','البطولات')],['match',t('Match','المباراة')],['team',t('Team','الفريق')],['me',t('Profile','حسابي')]].map(([k, l]) => `<button type="button" data-a="go:${k}" ${on === k ? 'aria-current="page"' : ''}>${ic(k)}<span>${l}</span></button>`).join('')}</nav></div>${S.sheet ? sheet() : ''}${S.toast ? `<div class="toast" role="status">${tr(S.toast)}</div>` : ''}`;
+    el.innerHTML = `<div class="sh" ${S.sheet ? 'inert' : ''}><div class="ah"><div class="logo"><i></i>${'Play Square'}</div><button type="button" class="lb" data-a="lang:${d}" lang="${L ? 'en' : 'ar'}">${L ? 'English' : 'العربية'}</button></div><div class="body" tabindex="0" role="region" aria-label="${d === 'web' ? t('Web screen','شاشة الويب') : t('Phone screen','شاشة الجوال')}">${V[S.scr]()}</div>
+    <nav class="n" aria-label="${d === 'web' ? t('Web menu','قائمة الويب') : t('Phone menu','قائمة الجوال')}">${[['home',t('Home','الرئيسية')],['find',t('Compete','البطولات')],['match',t('Match','المباراة')],['team',t('Team','الفريق')],['me',t('Profile','حسابي')]].map(([k, l]) => `<button type="button" data-a="go:${k}" ${on === k ? 'aria-current="page"' : ''}>${ic(k)}<span>${l}</span></button>`).join('')}</nav></div>${S.sheet ? sheet() : ''}${S.toast ? `<div class="toast" role="status">${tr(S.toast)}</div>` : ''}`;
     if (y) el.querySelector('.body').scrollTop = y;
     if (bx && last[d] === at) el.querySelector('.br').scrollLeft = bx;
     last[d] = at;
   });
-  if (host) { const n = key && host.querySelector(key) || host.querySelector('.ov .pl'); n?.focus({ preventScroll:true }); if (pos != null && n?.setSelectionRange) try { n.setSelectionRange(pos, pos); } catch {} }
+  if (host) { const n = key && host.querySelector(key) || host.querySelector('.ov .pl') || host.querySelector('.th .b') || host.querySelector('.body'); n?.focus({ preventScroll:true }); if (pos != null && n?.setSelectionRange) try { n.setSelectionRange(pos, pos); } catch {} }
   $('#devs').innerHTML = [['both','Both'],['web','Web'],['phone','Phone']].filter(([k]) => k !== 'both' || innerWidth >= 1100).map(([k, l]) => `<button type="button" data-show="${k}" aria-pressed="${S.show === k}">${l}</button>`).join('');
   const lg = S.show === 'both' ? (S.lang.web === S.lang.phone ? S.lang.web : 'mix') : S.lang[S.show];
   $('#lngs').innerHTML = [['mix','One of each'],['en','English'],['ar','العربية']].filter(([k]) => k !== 'mix' || S.show === 'both').map(([k, l]) => `<button type="button" data-lang="${k}" aria-pressed="${lg === k}">${l}</button>`).join('');
