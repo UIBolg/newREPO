@@ -68,6 +68,8 @@ The Arabic version is drawn right to left now, so layout problems show early: ![
 
 Five people is a small test. It finds problems. It does not prove numbers.
 
+**Update, 2026-12-28:** use the [working app](https://claude.ai/artifact/WoFGY6eVg95VcXFnnxwm21) now, not the canvas. Share your screen, or share the page with the tester. Choose العربية and “Open the demo clinic”, and before each person press “Start the demo again” in Settings (View as: Clinic owner). Tasks 1 to 4 work as written. For task 5, use only the Today screen in the app, and show wireframe B as a picture. In task 3, also watch which call result they press first, because all five now look the same. Three people are enough to start.
+
 ### Before you start, say this
 
 > "I am testing the screens, not you. There are no wrong answers. This is a drawing, so some buttons do not work. Please say out loud what you are thinking. May I take notes?"

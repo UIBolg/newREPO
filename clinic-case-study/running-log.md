@@ -67,6 +67,9 @@ Sources with links are in each phase file. Status: **Done**, **Proposed** (waiti
 | 2026-12-28 | Floor tiles | Navy and blue, plain squares | Designer: "use blue or navy palette, make it minimal" |
 | 2026-12-28 | Sign-up in three steps | Sign-up in two steps | The app asks only what it needs to start |
 | 2026-12-28 | Call results looked the same until one was picked | The most likely result is the dark button again | Changed when the app was built with one main action per screen. **NEEDS TESTING**: it may answer for the receptionist. |
+| 2026-12-28 | The most likely call result was a dark button | All five results look the same again | Portfolio audit: the dark button answered for the receptionist |
+| 2026-12-28 | Case study showed only the strong result for calls | Also shows two weaker results (S9, S24) | Portfolio audit: one-sided evidence |
+| 2026-12-28 | "My role" was general | Lists what the designer decided and what AI did | Portfolio audit: the summary and the role contradicted each other |
 
 D4-D7 were in the Phase 1 report but were not confirmed one by one. They stay "Proposed". Phase 2 had no interviews, so they were checked only against published studies.
 

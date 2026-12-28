@@ -6,7 +6,7 @@
 - **Main user:** Receptionist in a private clinic with 1 to 5 doctors
 - **Market:** Jordan first
 - **Languages:** Arabic and English
-- **My role:** Product and UI/UX design
+- **My role:** Direction and design decisions, with an AI assistant
 
 Labels: `FACT` has a source, `ASSUMPTION` is a guess, `NEEDS TESTING` is still open. The clinic and all patients are made up. Dates next to numbers are the years of the data, or the year of a review or report.
 
@@ -18,7 +18,13 @@ Labels: `FACT` has a source, `ASSUMPTION` is a guess, `NEEDS TESTING` is still o
 
 **The idea.** Dawr (دَور, “turn” in Arabic) sends the reminders. Then it shows the receptionist only the few visits that need a person, and says why.
 
-**Where it is now.** I researched it, planned it, designed it in two languages and turned it into a working demo. No clinic uses it, and no receptionist has tested it yet. So this page has no results, only how I would measure them.
+**Where it is now.** It is a concept with a working demo in Arabic and English. No clinic uses it, and no receptionist has tested it yet. So this page has no results, only how I would measure them.
+
+- **Team:** Me and an AI assistant
+- **Timeline:** [NEEDS INPUT: how long you worked on it]
+- **Tools:** Claude Code for research, design and code. React for the demo. [NEEDS INPUT: your other tools]
+- **Result:** Working demo. Not tested with users yet.
+- **Demo:** [Open the working demo](https://claude.ai/artifact/WoFGY6eVg95VcXFnnxwm21)
 
 ![The Today screen in English. Patients of today are in a list. At the side, a small grid shows tomorrow, and five visits need a call.](case-study/img/app-today.webp)
 *The first screen of the day: who is here now, and which visits tomorrow need a call.*
@@ -37,9 +43,23 @@ The hospital in Jordan also started a 15 JOD fee for coming without an appointme
 
 ## My role
 
-This is a solo concept project. I chose the problem, the users, the market and the rules. I approved the research and the plan, reviewed the design, and sent it back when it was not good enough.
+I led this project and worked with an AI assistant. This is who did what.
 
-I worked with an AI assistant. It read the studies, suggested options, drew the screens, built the demo and wrote the first version of this text. My strictest rule for it: never invent an interview, a quote, a test or a number.
+**What I decided**
+
+- The problem, the users, the market and the languages.
+- The rules: real sources only, and never invent an interview, a quote, a test or a number.
+- To change the focus after the research, from managing the clinic to keeping the schedule full.
+- To send the first look back, because it had no sense of art. Then to make it navy and minimal.
+- The quality list for every screen, with 18 points.
+
+**What the AI assistant did**
+
+- Found and read the studies.
+- Suggested the new focus and the options for each design decision.
+- Drew the screens, built the demo and wrote the first version of this text.
+
+[NEEDS INPUT: which of the five design decisions below you changed, rejected or chose yourself, and why]
 
 ## My first idea already existed
 
@@ -73,9 +93,11 @@ A pilot in England gave hospital staff a tool that predicts missed visits. Staff
 
 **For the design:** Show a short list. Give each name a reason and a clear next step.
 
-### Calling the right people helps
+### Calls can help, but not always
 
 In three trials, calls to patients at high risk cut missed visits by about 39%. [Review of high-income countries, 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9933067/) `FACT`
+
+The effect can also be small. In one US clinic, extra calls lowered missed visits from 36% to 33%. This study also counts same-day cancellations. [USA, 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10150669/). In the English pilot, only three of nine services clearly improved, and all three were trying other things too. [England, 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12718563/) `FACT`
 
 The best sign was simple: visits the patient missed before. Age, gender and nationality said very little. [Saudi Arabia, 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC6894458/) `FACT`
 
@@ -109,7 +131,7 @@ The app never says “72% risk”. It says “Missed 2 of the last 4 visits”. 
 
 **The cost:** A simple rule can miss patients that a trained model would find. `ASSUMPTION`
 
-![The Needs a call screen. Five names are on the left. Lama Jaber is open, with the reason, her phone number and five possible results of the call.](case-study/img/app-calls.webp)
+![The Needs a call screen. Lama Jaber is open, with the reason, her phone number and five possible results of the call. All results look the same.](case-study/img/app-calls.webp)
 *The reason comes before the phone number.*
 
 ### The app suggests, a person decides
@@ -141,11 +163,11 @@ Names, phone numbers and times are enough to do this job. Messages to patients n
 
 ## Three looks to get it right
 
-The work under the screens stayed the same. The look changed twice, because I was not happy with it. These changes come from my own review, not from user tests.
+The look changed twice, because I was not happy with it. A few small things in the way it works changed too. All of this comes from my own review, not from user tests.
 
 ### 1. Purple and careful
 
-The first design was clear, and every step worked. But it looked like any office tool: white boxes, thin borders, no idea behind it.
+The first design was clear, and every step worked. But it looked like any office tool: white boxes and thin borders. Its best idea, a small grid where one square is one visit, was hidden in a corner.
 
 ![The first Today screen, in dark purple with amber labels and bordered cards.](case-study/img/design-screens-Main.webp)
 *First look*
@@ -162,7 +184,7 @@ Then the design went the other way. Every visit became a patterned floor tile, a
 
 ### 3. Navy, one blue, and space
 
-I kept the best part of the tiles: one square is one visit. I removed the patterns, the pink and the yellow.
+I went back to the simple squares from the first look and made them the main sign of the product. The patterns, the pink and the yellow are gone.
 
 My first brief said “avoid the generic blue medical look”, and I still ended up with blue. The difference is that strong blue has one job here. It means “this needs you”.
 
@@ -171,6 +193,7 @@ My first brief said “avoid the generic blue medical look”, and I still ended
 
 ### Smaller changes
 
+- **No result is chosen for you.** After a call, “Confirmed” was a dark button. It looked like the right answer, even when the patient said something else. Now all five results look the same.
 - **The week view became “Free times”.** A full week of three doctors was too crowded to read.
 - **“Arrived” became “Check in”.** The same word was a button and a status.
 - **Sign-up went from three steps to two.** It asks only what the app needs to start.
@@ -242,7 +265,7 @@ I set no target like “30% fewer missed visits”. I have no starting number fo
 
 **Finding out early that my idea existed was a gift.** It made the project smaller and clearer.
 
-**A design can work and still not be good.** The first version did its job, and I still sent it back. The bold version taught me what to keep.
+**A design can work and still not be good.** The first version did its job, and I still sent it back.
 
 **The weak point is clear.** No receptionist in Jordan has told me that I am right. Maybe most of their patients just walk in. Maybe five calls is too many for a Sunday morning. `NEEDS TESTING`
 
@@ -278,6 +301,8 @@ So my next step is not another screen. It is a chair next to a front desk, and a
 ## Please check before you use it
 
 - **My role:** written from what happened in this project, including the AI assistant. Change it if it is not right.
+- **[NEEDS INPUT]:** three gaps are marked on the page: timeline, tools, and which design decisions were yours. Fill them before you share it.
+- **Demo link:** it opens for other people only after you share the app page.
 - **Three looks:** you said the first look had no sense of art, then asked for navy and minimal. The longer reasons are my words. Make them yours.
 - **Decisions and reflection:** I suggested these reasons and thoughts. People will ask you about them, so make sure you agree.
 - **Results:** fill this in only after the real test.
