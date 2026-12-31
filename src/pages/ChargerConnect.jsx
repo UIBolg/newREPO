@@ -4,7 +4,7 @@ import TopBar from '../components/TopBar'
 import CarChargingIllustration from '../components/CarChargingIllustration'
 import { stations } from '../data/mock'
 
-const DETECT_DELAY_MS = 2200
+const DETECT_DELAY_MS = 1100
 
 export default function ChargerConnect() {
   const { id } = useParams()
